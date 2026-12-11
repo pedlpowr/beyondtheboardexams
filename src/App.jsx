@@ -56,8 +56,8 @@ export default function App() {
       <header className="app-header">
         <div className="header-inner">
           <div>
-            <h1>RMT Compensation Calculator</h1>
-            <p className="header-sub">70/30 Split (Capped vs. Uncapped) & Straight Room Rental — real-time comparison</p>
+            <h1>Beyond the Board Exams</h1>
+            <p className="header-sub">RMT Compensation Calculator — 70/30 Split vs. Room Rental, real-time comparison</p>
           </div>
           <div className="header-actions">
             <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
