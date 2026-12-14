@@ -119,7 +119,7 @@ function buildSteps(answers) {
       options: [
         { label: '$120', value: 120 },
         { label: '$130', value: 130 },
-        { label: '$136.50', value: 136.50, sub: 'PDF default' },
+        { label: '$136.50', value: 136.50, sub: 'Common rate' },
         { label: '$150', value: 150 },
       ],
     },
@@ -169,7 +169,7 @@ function buildSteps(answers) {
         placeholder: 'e.g. 2500',
         options: [
           { label: '$2,000 / mo', value: 2000 },
-          { label: '$2,500 / mo', value: 2500, sub: 'PDF default' },
+          { label: '$2,500 / mo', value: 2500, sub: 'Most common' },
           { label: '$3,000 / mo', value: 3000 },
           { label: '$3,500 / mo', value: 3500 },
         ],
@@ -187,7 +187,7 @@ function buildSteps(answers) {
       placeholder: 'e.g. 1600',
       options: [
         { label: '$1,200 / mo', value: 1200 },
-        { label: '$1,600 / mo', value: 1600, sub: 'PDF default' },
+        { label: '$1,600 / mo', value: 1600, sub: 'Most common' },
         { label: '$2,000 / mo', value: 2000 },
         { label: '$2,500 / mo', value: 2500 },
       ],
@@ -199,9 +199,9 @@ function buildSteps(answers) {
       sub: 'Monthly cost of items you\'d cover yourself under a room rental — linens, oil, Jane software, laundry, reception. These are bundled into a split arrangement.',
       options: [
         { label: 'Minimal', value: 150, sub: '~$150 / mo' },
-        { label: 'Moderate', value: 300, sub: '~$300 / mo (PDF default)' },
+        { label: 'Moderate', value: 300, sub: '~$300 / mo' },
         { label: 'Full setup', value: 550, sub: '~$550 / mo' },
-        { label: 'Not sure', value: 300, sub: 'Use the $300 default' },
+        { label: 'Not sure', value: 300, sub: "I'll use $300 as a starting point" },
       ],
     })
   }
