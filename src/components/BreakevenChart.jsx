@@ -127,7 +127,7 @@ export default function BreakevenChart({ params }) {
 
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={data} margin={{ top: 24, right: 16, left: 4, bottom: 24 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2d3d55" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#3c5070" />
 
           {showBreakeven ? (
             <>
