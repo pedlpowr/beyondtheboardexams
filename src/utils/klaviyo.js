@@ -18,8 +18,21 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
   const betterOption    = splitWins ? 'Capped Split' : 'Room Rental'
   const worseOption     = splitWins ? 'Room Rental' : 'Capped Split'
 
+  const eventProps = {
+    patients_per_week:    params.patientsPerWeek,
+    career_phase:         careerPhase,
+    better_option:        betterOption,
+    worse_option:         worseOption,
+    fmt_net_split:        `$${money(netSplitCapped)}`,
+    fmt_net_rental:       `$${money(netRental)}`,
+    fmt_monthly_diff:     `$${money(monthlyDiff)}`,
+    fmt_annual_diff:      `$${money(annualDiff)}`,
+    fmt_net_split_annual: `$${money(netSplitCapped * 12)}`,
+    fmt_net_rental_annual:`$${money(netRental * 12)}`,
+    fmt_gross_monthly:    `$${money(Math.round(result.grossMonthly))}`,
+  }
+
   const profileProps = {
-    // Calculator inputs
     treatment_fee:        params.treatmentFeeGross,
     patients_per_week:    params.patientsPerWeek,
     career_phase:         careerPhase,
@@ -27,8 +40,6 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
     cap_amount:           params.capAmount,
     room_rent:            params.roomRent,
     self_paid_overhead:   params.selfPaidOverhead,
-
-    // Raw numbers (for Klaviyo logic/segmentation)
     gross_monthly:        Math.round(result.grossMonthly),
     net_split_capped:     netSplitCapped,
     net_split_uncapped:   Math.round(result.therapistNetUncapped),
@@ -39,25 +50,15 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
     net_rental_annual:    netRental * 12,
     better_option:        betterOption,
     worse_option:         worseOption,
-
-    // Pre-formatted strings (use these in email templates)
-    fmt_net_split:        `$${money(netSplitCapped)}`,
-    fmt_net_rental:       `$${money(netRental)}`,
-    fmt_monthly_diff:     `$${money(monthlyDiff)}`,
-    fmt_annual_diff:      `$${money(annualDiff)}`,
-    fmt_net_split_annual: `$${money(netSplitCapped * 12)}`,
-    fmt_net_rental_annual:`$${money(netRental * 12)}`,
-    fmt_gross_monthly:    `$${money(Math.round(result.grossMonthly))}`,
+    ...eventProps,
   }
 
-  const response = await fetch(
+  // Subscribe to list (adds profile to email list)
+  const subResponse = await fetch(
     `https://a.klaviyo.com/client/subscriptions/?company_id=${PUBLIC_KEY}`,
     {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'revision': '2023-12-15',
-      },
+      headers: { 'Content-Type': 'application/json', 'revision': '2023-12-15' },
       body: JSON.stringify({
         data: {
           type: 'subscription',
@@ -65,27 +66,56 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
             profile: {
               data: {
                 type: 'profile',
-                attributes: {
-                  email,
-                  properties: profileProps,
-                },
+                attributes: { email, properties: profileProps },
               },
             },
           },
           relationships: {
-            list: {
-              data: { type: 'list', id: LIST_ID },
-            },
+            list: { data: { type: 'list', id: LIST_ID } },
           },
         },
       }),
     }
   )
 
-  if (!response.ok && response.status !== 202) {
-    const text = await response.text()
-    console.error('Klaviyo error', response.status, text)
-    throw new Error(`Klaviyo error ${response.status}: ${text}`)
+  if (!subResponse.ok && subResponse.status !== 202) {
+    const text = await subResponse.text()
+    throw new Error(`Klaviyo subscription error ${subResponse.status}: ${text}`)
+  }
+
+  // Fire event — this is what triggers the results email flow
+  // Template variables use {{ event.X }} syntax, which always resolves reliably
+  const eventResponse = await fetch(
+    `https://a.klaviyo.com/client/events/?company_id=${PUBLIC_KEY}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'revision': '2023-12-15' },
+      body: JSON.stringify({
+        data: {
+          type: 'event',
+          attributes: {
+            metric: {
+              data: {
+                type: 'metric',
+                attributes: { name: 'Calculator Submitted' },
+              },
+            },
+            profile: {
+              data: {
+                type: 'profile',
+                attributes: { email },
+              },
+            },
+            properties: eventProps,
+          },
+        },
+      }),
+    }
+  )
+
+  if (!eventResponse.ok && eventResponse.status !== 202) {
+    const text = await eventResponse.text()
+    throw new Error(`Klaviyo event error ${eventResponse.status}: ${text}`)
   }
 
   return true
