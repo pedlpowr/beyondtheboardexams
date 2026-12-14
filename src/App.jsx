@@ -72,10 +72,12 @@ export default function App() {
             <p className="header-sub">RMT Compensation Calculator — 70/30 Split vs. Room Rental, real-time comparison</p>
           </div>
           <div className="header-actions">
-            <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
-            <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
+            <div className="toggle-group">
+              <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
+              <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
+            </div>
             <button className="email-cta-btn" onClick={() => setShowEmail(true)}>✉ Email my results</button>
-            <button className="wizard-relaunch-btn" onClick={() => setShowWizard(true)}>✦ Setup Wizard</button>
+            <button className="wizard-relaunch-btn" onClick={() => setShowWizard(true)}>Setup Wizard</button>
             <button className="reset-btn" onClick={reset}>Reset</button>
           </div>
         </div>
