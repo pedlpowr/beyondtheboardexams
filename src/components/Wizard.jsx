@@ -115,12 +115,12 @@ function buildSteps(answers) {
       sub: 'Your posted rate per 60-min session, taxes included (GST).',
       allowCustom: true,
       prefix: '$',
-      placeholder: 'e.g. 136.50',
+      placeholder: 'e.g. 135',
       options: [
         { label: '$120', value: 120 },
         { label: '$130', value: 130 },
-        { label: '$136.50', value: 136.50, sub: 'Common rate' },
-        { label: '$150', value: 150 },
+        { label: '$135', value: 135 },
+        { label: '$140', value: 140 },
       ],
     },
     {
