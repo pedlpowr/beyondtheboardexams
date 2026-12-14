@@ -34,10 +34,10 @@
   --blue-100: rgba(96,165,250,0.22);
   --blue-600: #60a5fa;
 
-  /* yellow (for warnings) */
-  --yellow-text:   #fbbf24;
-  --yellow-bg:     rgba(251,191,36,0.1);
-  --yellow-border: rgba(251,191,36,0.28);
+  /* caution/warning — rose to match rental colour */
+  --yellow-text:   var(--orange-500);
+  --yellow-bg:     rgba(251,113,133,0.1);
+  --yellow-border: rgba(251,113,133,0.28);
 
   /* semantic */
   --bg:             #1e2d42;
@@ -419,7 +419,7 @@ tr:hover td { background: var(--gray-50); }
 }
 .phase-btn:hover { border-color: var(--accent); color: var(--accent); }
 .phase-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.phase-btn.active.phase-yellow { background: #d97706; border-color: #d97706; color: white; }
+.phase-btn.active.phase-yellow { background: var(--orange-500); border-color: var(--orange-500); color: var(--bg); }
 .phase-btn.active.phase-orange { background: var(--orange-500); border-color: var(--orange-500); color: white; }
 
 .phase-hint-green  { color: var(--green-600) !important; }
