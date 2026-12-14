@@ -1,5 +1,5 @@
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, ReferenceArea, ResponsiveContainer,
 } from 'recharts'
 import { buildChartData, calcBreakevenCaseload, fmt } from '../utils/calculations'
@@ -22,9 +22,7 @@ function CustomTooltip({ active, payload, label, capEnabled }) {
   const byKey = {}
   payload.forEach((p) => { byKey[p.dataKey] = p })
 
-  const splitNet = capEnabled
-    ? byKey.netCapped?.value
-    : byKey.netUncapped?.value
+  const splitNet = capEnabled ? byKey.netCapped?.value : byKey.netUncapped?.value
   const rentNet  = byKey.netRent?.value
   const diff     = splitNet != null && rentNet != null ? splitNet - rentNet : null
   const leader   = diff > 0 ? 'Split leads' : diff < 0 ? 'Rental leads' : 'Tied'
@@ -44,6 +42,18 @@ function CustomTooltip({ active, payload, label, capEnabled }) {
         </p>
       )}
     </div>
+  )
+}
+
+function LineSwatch({ color, dashed }) {
+  return (
+    <svg width="22" height="10" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
+      <line
+        x1="0" y1="5" x2="22" y2="5"
+        stroke={color} strokeWidth="2.5"
+        strokeDasharray={dashed ? '5 3' : undefined}
+      />
+    </svg>
   )
 }
 
@@ -67,38 +77,58 @@ export default function BreakevenChart({ params }) {
       <h2>Therapist Net by Caseload</h2>
       <p className={`breakeven-note ${beNote.type === 'warning' ? 'warning' : ''}`}>{beNote.text}</p>
 
-      <div className="chart-legend-hint">
-        {showBreakeven ? (
-          <>
-            <span className="legend-swatch" style={{ background: 'rgba(13,148,136,0.12)', border: '1px solid rgba(13,148,136,0.3)' }} />
-            <span>Split wins</span>
-            <span className="legend-swatch" style={{ background: 'rgba(249,115,22,0.10)', border: '1px solid rgba(249,115,22,0.25)', marginLeft: 12 }} />
-            <span>Rental wins</span>
-          </>
-        ) : breakeven === null ? (
-          <>
-            <span className="legend-swatch" style={{ background: 'rgba(13,148,136,0.12)', border: '1px solid rgba(13,148,136,0.3)' }} />
-            <span>Split always wins</span>
-          </>
-        ) : (
-          <>
-            <span className="legend-swatch" style={{ background: 'rgba(249,115,22,0.10)', border: '1px solid rgba(249,115,22,0.25)' }} />
-            <span>Rental always wins</span>
-          </>
-        )}
-        <span style={{ marginLeft: 16 }}>
-          <svg width="12" height="12" style={{ verticalAlign: 'middle', marginRight: 4 }}>
-            <circle cx="6" cy="6" r="5" fill="white" stroke="#6366f1" strokeWidth="2" />
-          </svg>
-          Your caseload
-        </span>
+      {/* Custom legend — lines + zones, no overlap */}
+      <div className="chart-custom-legend">
+        <div className="chart-legend-lines">
+          {capEnabled && (
+            <span className="legend-item">
+              <LineSwatch color={COLORS.capped} />
+              Capped Split
+            </span>
+          )}
+          <span className="legend-item">
+            <LineSwatch color={capEnabled ? COLORS.uncapped : COLORS.capped} dashed={capEnabled} />
+            {capEnabled
+              ? 'Uncapped Split'
+              : `Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
+          </span>
+          <span className="legend-item">
+            <LineSwatch color={COLORS.rent} />
+            Rent (${params.roomRent.toLocaleString()}/mo)
+          </span>
+          <span className="legend-item">
+            <svg width="14" height="14" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
+              <circle cx="7" cy="7" r="5.5" fill="white" stroke="#6366f1" strokeWidth="2" />
+            </svg>
+            Your caseload
+          </span>
+        </div>
+        <div className="chart-legend-zones">
+          {showBreakeven ? (
+            <>
+              <span className="legend-item">
+                <span className="legend-zone-swatch zone-teal" />Split wins
+              </span>
+              <span className="legend-item">
+                <span className="legend-zone-swatch zone-orange" />Rental wins
+              </span>
+            </>
+          ) : breakeven === null ? (
+            <span className="legend-item">
+              <span className="legend-zone-swatch zone-teal" />Split always wins
+            </span>
+          ) : (
+            <span className="legend-item">
+              <span className="legend-zone-swatch zone-orange" />Rental always wins
+            </span>
+          )}
+        </div>
       </div>
 
-      <ResponsiveContainer width="100%" height={340}>
-        <LineChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 24 }}>
+      <ResponsiveContainer width="100%" height={300}>
+        <LineChart data={data} margin={{ top: 8, right: 16, left: 4, bottom: 24 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
 
-          {/* Winner zone shading */}
           {showBreakeven ? (
             <>
               <ReferenceArea x1={8}   x2={beX} fill="rgba(13,148,136,0.08)"  ifOverflow="hidden" />
@@ -113,6 +143,7 @@ export default function BreakevenChart({ params }) {
           <XAxis
             dataKey="patients"
             label={{ value: 'Patients / Week', position: 'insideBottom', offset: -12 }}
+            tick={{ fontSize: 12 }}
           />
           <YAxis
             domain={[
@@ -120,46 +151,38 @@ export default function BreakevenChart({ params }) {
               'auto',
             ]}
             tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+            tick={{ fontSize: 12 }}
+            width={42}
           />
           <Tooltip content={<CustomTooltip capEnabled={capEnabled} />} />
-          <Legend verticalAlign="top" />
 
-          {/* Current caseload marker */}
           <ReferenceLine
             x={cur}
             stroke="#6366f1"
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            label={{ value: `↑ ${cur} pts`, fill: '#6366f1', fontSize: 11, position: 'top' }}
+            label={{ value: `${cur} pts`, fill: '#6366f1', fontSize: 10, position: 'top' }}
           />
-
-          {/* Breakeven marker */}
           {showBreakeven && (
             <ReferenceLine
               x={beX}
               stroke="#94a3b8"
               strokeDasharray="4 4"
-              label={{ value: 'Breakeven', fill: '#94a3b8', fontSize: 11, position: 'insideTopRight' }}
+              label={{ value: 'BE', fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }}
             />
           )}
 
           {capEnabled && (
             <Line
-              type="monotone"
-              dataKey="netCapped"
-              name="Capped Split"
-              stroke={COLORS.capped}
-              strokeWidth={2.5}
+              type="monotone" dataKey="netCapped" name="Capped Split"
+              stroke={COLORS.capped} strokeWidth={2.5}
               dot={(props) => <CurrentDot {...props} currentPts={cur} />}
               activeDot={{ r: 5 }}
             />
           )}
           <Line
-            type="monotone"
-            dataKey="netUncapped"
-            name={capEnabled
-              ? 'Uncapped Split'
-              : `Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)}, no cap)`}
+            type="monotone" dataKey="netUncapped"
+            name={capEnabled ? 'Uncapped Split' : `Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
             stroke={capEnabled ? COLORS.uncapped : COLORS.capped}
             strokeWidth={capEnabled ? 1.5 : 2.5}
             strokeDasharray={capEnabled ? '5 3' : undefined}
@@ -167,11 +190,9 @@ export default function BreakevenChart({ params }) {
             activeDot={{ r: 4 }}
           />
           <Line
-            type="monotone"
-            dataKey="netRent"
+            type="monotone" dataKey="netRent"
             name={`Rent ($${params.roomRent.toLocaleString()}/mo)`}
-            stroke={COLORS.rent}
-            strokeWidth={2}
+            stroke={COLORS.rent} strokeWidth={2}
             dot={(props) => <CurrentDot {...props} currentPts={cur} />}
             activeDot={{ r: 5 }}
           />

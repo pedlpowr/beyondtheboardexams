@@ -23,23 +23,24 @@ const DEFAULTS = {
 
 const TABS = [
   { key: 'overview',  label: 'Chart' },
-  { key: 'table',     label: 'Full Table' },
+  { key: 'table',     label: 'Table' },
   { key: 'breakeven', label: 'Breakeven' },
-  { key: 'guide',     label: 'Career Guide' },
+  { key: 'guide',     label: 'Guide' },
 ]
 
 export default function App() {
-  const [params, setParams]           = useState(DEFAULTS)
-  const [annual, setAnnual]           = useState(false)
-  const [activeTab, setActiveTab]     = useState('overview')
-  const [showWizard, setShowWizard]   = useState(true)
-  const [showEmail, setShowEmail]     = useState(false)
-  const [careerPhase, setCareerPhase] = useState('early')
+  const [params, setParams]               = useState(DEFAULTS)
+  const [annual, setAnnual]               = useState(false)
+  const [activeTab, setActiveTab]         = useState('overview')
+  const [showWizard, setShowWizard]       = useState(true)
+  const [showEmail, setShowEmail]         = useState(false)
+  const [careerPhase, setCareerPhase]     = useState('early')
+  const [mobileSidebar, setMobileSidebar] = useState(false)
 
   function handleWizardComplete(wizardParams) {
     setParams(wizardParams)
     setShowWizard(false)
-    setShowEmail(true)   // prompt for email right after wizard
+    setShowEmail(true)
   }
 
   const reset = () => {
@@ -67,31 +68,46 @@ export default function App() {
 
       <header className="app-header">
         <div className="header-inner">
-          <div>
+          <div className="header-title-block">
             <h1>Beyond the Board Exams</h1>
-            <p className="header-sub">RMT Compensation Calculator — 70/30 Split vs. Room Rental, real-time comparison</p>
+            <p className="header-sub">RMT Compensation Calculator — Split vs. Room Rental</p>
           </div>
           <div className="header-actions">
             <div className="toggle-group">
               <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
               <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
             </div>
-            <button className="email-cta-btn" onClick={() => setShowEmail(true)}>✉ Email my results</button>
-            <button className="wizard-relaunch-btn" onClick={() => setShowWizard(true)}>Setup Wizard</button>
-            <button className="reset-btn" onClick={reset}>Reset</button>
+            <button className="email-cta-btn hide-mobile" onClick={() => setShowEmail(true)}>✉ Email results</button>
+            <button className="wizard-relaunch-btn hide-mobile" onClick={() => setShowWizard(true)}>Wizard</button>
+            <button className="reset-btn hide-mobile" onClick={reset}>Reset</button>
+            <button
+              className="mobile-inputs-btn show-mobile"
+              onClick={() => setMobileSidebar((v) => !v)}
+            >
+              {mobileSidebar ? '✕ Close' : '⚙ Inputs'}
+            </button>
           </div>
         </div>
       </header>
 
       <div className="app-body">
-        <aside className="sidebar">
+        <aside className={`sidebar${mobileSidebar ? ' mobile-open' : ''}`}>
           <InputPanel
             params={params}
             onChange={setParams}
             careerPhase={careerPhase}
             onPhaseChange={setCareerPhase}
           />
+          <div className="mobile-sidebar-footer show-mobile">
+            <button className="email-cta-btn" onClick={() => { setShowEmail(true); setMobileSidebar(false) }}>✉ Email my results</button>
+            <button className="wizard-relaunch-btn" onClick={() => { setShowWizard(true); setMobileSidebar(false) }}>Setup Wizard</button>
+            <button className="reset-btn" onClick={reset}>Reset</button>
+          </div>
         </aside>
+
+        {mobileSidebar && (
+          <div className="mobile-sidebar-backdrop show-mobile" onClick={() => setMobileSidebar(false)} />
+        )}
 
         <main className="main-content">
           <SummaryCards params={params} annual={annual} />
