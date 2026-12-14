@@ -23,13 +23,13 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
     career_phase:         careerPhase,
     better_option:        betterOption,
     worse_option:         worseOption,
-    fmt_net_split:        money(netSplitCapped),
-    fmt_net_rental:       money(netRental),
-    fmt_monthly_diff:     money(monthlyDiff),
-    fmt_annual_diff:      money(annualDiff),
-    fmt_net_split_annual: money(netSplitCapped * 12),
-    fmt_net_rental_annual:money(netRental * 12),
-    fmt_gross_monthly:    money(Math.round(result.grossMonthly)),
+    split_monthly:        money(netSplitCapped),
+    rental_monthly:       money(netRental),
+    diff_monthly:         money(monthlyDiff),
+    diff_annual:          money(annualDiff),
+    split_annual:         money(netSplitCapped * 12),
+    rental_annual:        money(netRental * 12),
+    gross_monthly_fmt:    money(Math.round(result.grossMonthly)),
   }
 
   const profileProps = {
