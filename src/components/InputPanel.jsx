@@ -190,18 +190,13 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       <section>
         <h3>Career Phase</h3>
         <div className="phase-selector">
-          {[['early','0–5 yrs'],['mid','5–15 yrs'],['late','15+ yrs']].map(([key, label]) => {
-            const t = PHASE_THRESHOLDS[key]
-            const pts = params.patientsPerWeek
-            const status = pts <= t.safe ? 'green' : pts <= t.caution ? 'yellow' : 'orange'
-            return (
-              <button
-                key={key}
-                className={`phase-btn ${careerPhase === key ? 'active' : ''} ${careerPhase === key ? `phase-${status}` : ''}`}
-                onClick={() => onPhaseChange(key)}
-              >{label}</button>
-            )
-          })}
+          {[['early','0–5 yrs'],['mid','5–15 yrs'],['late','15+ yrs']].map(([key, label]) => (
+            <button
+              key={key}
+              className={`phase-btn ${careerPhase === key ? 'active' : ''}`}
+              onClick={() => onPhaseChange(key)}
+            >{label}</button>
+          ))}
         </div>
         {(() => {
           const t = PHASE_THRESHOLDS[careerPhase]

@@ -419,8 +419,6 @@ tr:hover td { background: var(--gray-50); }
 }
 .phase-btn:hover { border-color: var(--accent); color: var(--accent); }
 .phase-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.phase-btn.active.phase-yellow { background: var(--orange-500); border-color: var(--orange-500); color: var(--bg); }
-.phase-btn.active.phase-orange { background: var(--orange-500); border-color: var(--orange-500); color: white; }
 
 .phase-hint-green  { color: var(--green-600) !important; }
 .phase-hint-yellow { color: var(--yellow-text) !important; }
