@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import InputPanel from './components/InputPanel'
 import SummaryCards from './components/SummaryCards'
 import ComparisonTable from './components/ComparisonTable'
@@ -28,11 +28,28 @@ const TABS = [
   { key: 'guide',     label: 'Guide' },
 ]
 
+function paramsFromUrl() {
+  const sp = new URLSearchParams(window.location.search)
+  if (!sp.has('fee')) return null
+  return {
+    treatmentFeeGross: parseFloat(sp.get('fee'))   || DEFAULTS.treatmentFeeGross,
+    patientsPerWeek:   parseInt(sp.get('ppw'))      || DEFAULTS.patientsPerWeek,
+    splitRatio:        (parseInt(sp.get('split')) || 70) / 100,
+    capEnabled:        sp.get('cap') !== '0',
+    capAmount:         parseFloat(sp.get('capamt')) || DEFAULTS.capAmount,
+    roomRent:          parseFloat(sp.get('rent'))   || DEFAULTS.roomRent,
+    selfPaidOverhead:  parseFloat(sp.get('overhead'))|| DEFAULTS.selfPaidOverhead,
+    gstRate:           parseFloat(sp.get('gst'))    || DEFAULTS.gstRate,
+    weeksPerMonth:     parseFloat(sp.get('wpm'))    || DEFAULTS.weeksPerMonth,
+  }
+}
+
 export default function App() {
-  const [params, setParams]               = useState(DEFAULTS)
+  const urlParams = paramsFromUrl()
+  const [params, setParams]               = useState(urlParams ?? DEFAULTS)
   const [annual, setAnnual]               = useState(false)
   const [activeTab, setActiveTab]         = useState('overview')
-  const [showWizard, setShowWizard]       = useState(true)
+  const [showWizard, setShowWizard]       = useState(!urlParams)
   const [showEmail, setShowEmail]         = useState(false)
   const [careerPhase, setCareerPhase]     = useState('early')
   const [mobileSidebar, setMobileSidebar] = useState(false)

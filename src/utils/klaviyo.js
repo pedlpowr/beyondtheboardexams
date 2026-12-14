@@ -18,6 +18,18 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
   const betterOption    = splitWins ? 'Capped Split' : 'Room Rental'
   const worseOption     = splitWins ? 'Room Rental' : 'Capped Split'
 
+  const calculatorUrl = 'https://beyondtheboardexams.ca/?' + new URLSearchParams({
+    fee:      params.treatmentFeeGross,
+    ppw:      params.patientsPerWeek,
+    split:    Math.round(params.splitRatio * 100),
+    cap:      params.capEnabled !== false ? 1 : 0,
+    capamt:   params.capAmount,
+    rent:     params.roomRent,
+    overhead: params.selfPaidOverhead,
+    gst:      params.gstRate,
+    wpm:      params.weeksPerMonth,
+  }).toString()
+
   const eventProps = {
     patients_per_week:    params.patientsPerWeek,
     career_phase:         careerPhase,
@@ -30,6 +42,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
     split_annual:         money(netSplitCapped * 12),
     rental_annual:        money(netRental * 12),
     gross_monthly_fmt:    money(Math.round(result.grossMonthly)),
+    calculator_url:       calculatorUrl,
   }
 
   const profileProps = {
