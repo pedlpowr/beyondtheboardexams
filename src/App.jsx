@@ -77,7 +77,7 @@ export default function App() {
               <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
               <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
             </div>
-            <button className="email-cta-btn hide-mobile" onClick={() => setShowEmail(true)}>✉ Email results</button>
+            <button className="email-cta-btn hide-mobile" onClick={() => setShowEmail(true)}>Email Results</button>
             <button className="wizard-relaunch-btn hide-mobile" onClick={() => setShowWizard(true)}>Wizard</button>
             <button className="reset-btn hide-mobile" onClick={reset}>Reset</button>
             <button

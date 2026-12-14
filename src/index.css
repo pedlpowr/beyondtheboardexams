@@ -24,10 +24,10 @@
   --green-600: #4ade80;
   --green-700: #86efac;
 
-  /* orange */
-  --orange-50:  rgba(251,146,60,0.1);
-  --orange-100: rgba(251,146,60,0.22);
-  --orange-500: #fb923c;
+  /* amber (replaces orange — pops better on dark slate) */
+  --orange-50:  rgba(245,158,11,0.1);
+  --orange-100: rgba(245,158,11,0.22);
+  --orange-500: #f59e0b;
 
   /* blue */
   --blue-50:  rgba(96,165,250,0.1);
@@ -115,12 +115,12 @@ body {
 .toggle-btn:hover:not(.active) { color: var(--text); }
 
 .email-cta-btn {
-  padding: 6px 13px; border-radius: var(--radius-sm);
-  border: 1px solid var(--border); background: var(--surface-raised);
-  color: var(--gray-700); cursor: pointer; font-size: 12px; font-weight: 500;
-  font-family: inherit; transition: all 0.12s;
+  padding: 6px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--accent); background: var(--accent);
+  color: var(--bg); cursor: pointer; font-size: 12px; font-weight: 700;
+  font-family: inherit; transition: all 0.12s; letter-spacing: 0.01em;
 }
-.email-cta-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.email-cta-btn:hover { background: var(--teal-700); border-color: var(--teal-700); }
 
 .wizard-relaunch-btn {
   padding: 6px 13px; border-radius: var(--radius-sm);
@@ -338,7 +338,7 @@ body {
   display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
 }
 .zone-teal   { background: rgba(20,184,166,0.2);  border: 1px solid rgba(20,184,166,0.4); }
-.zone-orange { background: rgba(251,146,60,0.18); border: 1px solid rgba(251,146,60,0.35); }
+.zone-orange { background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.38); }
 
 /* ── Table ───────────────────────────────────────── */
 .table-wrap {
