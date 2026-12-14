@@ -202,8 +202,8 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           const t = PHASE_THRESHOLDS[careerPhase]
           const pts = params.patientsPerWeek
           if (pts <= t.safe)    return <p className="field-hint phase-hint-green">Within the sustainable range for this phase. See Career Guide tab for details.</p>
-          if (pts <= t.caution) return <p className="field-hint phase-hint-yellow">Approaching the caution zone for this phase. See Career Guide tab.</p>
-          return <p className="field-hint phase-hint-orange">Above the recommended range for this career phase. See Career Guide tab.</p>
+          if (pts <= t.caution) return <p className="field-hint phase-hint-green">Approaching the upper range for this phase. See Career Guide tab.</p>
+          return <p className="field-hint phase-hint-green">Above the recommended range for this career phase. See Career Guide tab.</p>
         })()}
       </section>
     </div>
