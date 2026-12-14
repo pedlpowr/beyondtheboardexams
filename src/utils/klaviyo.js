@@ -1,7 +1,7 @@
 import { calcMonthly } from './calculations'
 
 const PUBLIC_KEY = 'S8hN47'
-const LIST_ID    = 'ViQTWD'
+const LIST_ID    = 'XQPGyU'
 
 function money(n) {
   return n.toLocaleString('en-CA', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
