@@ -7,6 +7,7 @@ import BreakevenFinder from './components/BreakevenFinder'
 import InsightStrip from './components/InsightStrip'
 import CareerGuide from './components/CareerGuide'
 import Wizard from './components/Wizard'
+import EmailCapture from './components/EmailCapture'
 
 const DEFAULTS = {
   treatmentFeeGross: 136.50,
@@ -28,20 +29,23 @@ const TABS = [
 ]
 
 export default function App() {
-  const [params, setParams] = useState(DEFAULTS)
-  const [annual, setAnnual] = useState(false)
-  const [activeTab, setActiveTab] = useState('overview')
-  const [showWizard, setShowWizard] = useState(true)
+  const [params, setParams]           = useState(DEFAULTS)
+  const [annual, setAnnual]           = useState(false)
+  const [activeTab, setActiveTab]     = useState('overview')
+  const [showWizard, setShowWizard]   = useState(true)
+  const [showEmail, setShowEmail]     = useState(false)
   const [careerPhase, setCareerPhase] = useState('early')
 
   function handleWizardComplete(wizardParams) {
     setParams(wizardParams)
     setShowWizard(false)
+    setShowEmail(true)   // prompt for email right after wizard
   }
 
   const reset = () => {
     setParams(DEFAULTS)
     setShowWizard(false)
+    setShowEmail(false)
   }
 
   return (
@@ -50,6 +54,14 @@ export default function App() {
         <Wizard
           onComplete={handleWizardComplete}
           onSkip={() => setShowWizard(false)}
+        />
+      )}
+
+      {!showWizard && showEmail && (
+        <EmailCapture
+          params={params}
+          careerPhase={careerPhase}
+          onDismiss={() => setShowEmail(false)}
         />
       )}
 
@@ -62,6 +74,7 @@ export default function App() {
           <div className="header-actions">
             <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
             <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
+            <button className="email-cta-btn" onClick={() => setShowEmail(true)}>✉ Email my results</button>
             <button className="wizard-relaunch-btn" onClick={() => setShowWizard(true)}>✦ Setup Wizard</button>
             <button className="reset-btn" onClick={reset}>Reset</button>
           </div>

@@ -1,0 +1,101 @@
+import { useState } from 'react'
+import { subscribeToKlaviyo } from '../utils/klaviyo'
+import { calcMonthly, fmt } from '../utils/calculations'
+
+export default function EmailCapture({ params, careerPhase, onDismiss }) {
+  const [email, setEmail]     = useState('')
+  const [status, setStatus]   = useState('idle') // idle | loading | success | error
+  const [error, setError]     = useState('')
+
+  const result    = calcMonthly(params)
+  const splitWins = result.therapistNetCapped >= result.therapistNetRent
+  const winner    = splitWins ? 'capped split' : 'room rental'
+  const winnerNet = splitWins ? result.therapistNetCapped : result.therapistNetRent
+  const diff      = Math.abs(result.therapistNetCapped - result.therapistNetRent)
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    if (!email || status === 'loading') return
+    setStatus('loading')
+    setError('')
+    try {
+      await subscribeToKlaviyo(email, params, careerPhase)
+      setStatus('success')
+    } catch (err) {
+      setStatus('error')
+      setError('Something went wrong — please try again.')
+    }
+  }
+
+  if (status === 'success') {
+    return (
+      <div className="ec-overlay">
+        <div className="ec-card">
+          <div className="ec-success-icon">✓</div>
+          <h2 className="ec-title">Check your inbox</h2>
+          <p className="ec-sub">
+            Your personalized summary is on its way to <strong>{email}</strong>.
+          </p>
+          <button className="ec-primary-btn" onClick={onDismiss}>
+            Go to calculator
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="ec-overlay">
+      <div className="ec-card">
+
+        {/* Summary preview */}
+        <div className="ec-preview">
+          <div className="ec-preview-label">Your scenario at {params.patientsPerWeek} pts/wk</div>
+          <div className="ec-preview-row">
+            <span>{splitWins ? '✓ Capped split' : '  Capped split'}</span>
+            <span className={splitWins ? 'ec-winner-val' : ''}>{fmt(result.therapistNetCapped, 0)}/mo</span>
+          </div>
+          <div className="ec-preview-row">
+            <span>{!splitWins ? '✓ Room rental' : '  Room rental'}</span>
+            <span className={!splitWins ? 'ec-winner-val' : ''}>{fmt(result.therapistNetRent, 0)}/mo</span>
+          </div>
+          <div className="ec-preview-verdict">
+            <strong>{winner}</strong> earns {fmt(diff, 0)}/mo more
+            &ensp;·&ensp;{fmt(diff * 12, 0)}/yr
+          </div>
+        </div>
+
+        <h2 className="ec-title">Want this emailed to you?</h2>
+        <p className="ec-sub">
+          Get a personalized summary of your results plus the career sustainability
+          guide — free, no spam.
+        </p>
+
+        <form onSubmit={handleSubmit} className="ec-form">
+          <input
+            type="email"
+            required
+            placeholder="your@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="ec-input"
+            autoFocus
+          />
+          <button
+            type="submit"
+            className="ec-primary-btn"
+            disabled={status === 'loading' || !email}
+          >
+            {status === 'loading' ? 'Sending…' : 'Email my results'}
+          </button>
+        </form>
+
+        {error && <p className="ec-error">{error}</p>}
+
+        <button className="ec-skip" onClick={onDismiss}>
+          No thanks — go straight to calculator
+        </button>
+      </div>
+    </div>
+  )
+}

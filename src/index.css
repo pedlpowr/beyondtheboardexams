@@ -310,6 +310,82 @@ tr:hover td { background: #f8fafc; }
 }
 .insight-box strong { color: var(--teal-dark); }
 
+/* ── Email Capture ───────────────────────────────── */
+.ec-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(15, 118, 110, 0.15);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.ec-card {
+  background: white; border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+  width: 100%; max-width: 460px;
+  padding: 32px; display: flex; flex-direction: column; gap: 18px;
+}
+
+.ec-preview {
+  background: var(--bg); border-radius: 10px; padding: 16px;
+  border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+}
+.ec-preview-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 2px;
+}
+.ec-preview-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; color: var(--text-muted);
+}
+.ec-winner-val { font-weight: 700; color: var(--teal-dark); font-size: 15px; }
+.ec-preview-verdict {
+  margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text);
+}
+
+.ec-title { font-size: 22px; font-weight: 700; color: var(--text); }
+.ec-sub   { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-top: -6px; }
+
+.ec-form { display: flex; flex-direction: column; gap: 10px; }
+.ec-input {
+  width: 100%; padding: 12px 14px; border-radius: 8px;
+  border: 1.5px solid var(--border); font-size: 15px; font-family: inherit;
+  outline: none; transition: border-color 0.15s;
+}
+.ec-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.1); }
+
+.ec-primary-btn {
+  padding: 13px; border-radius: 8px; border: none; cursor: pointer;
+  background: var(--teal); color: white; font-size: 15px; font-weight: 600;
+  font-family: inherit; transition: background 0.15s; text-align: center;
+}
+.ec-primary-btn:hover:not(:disabled) { background: var(--teal-dark); }
+.ec-primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ec-skip {
+  background: none; border: none; cursor: pointer; font-size: 13px;
+  color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px;
+  text-align: center; padding: 0; font-family: inherit;
+}
+.ec-skip:hover { color: var(--text); }
+.ec-error { font-size: 13px; color: #dc2626; text-align: center; }
+
+.ec-success-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--teal-light); color: var(--teal);
+  font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto;
+}
+
+.email-cta-btn {
+  padding: 6px 14px; border-radius: 6px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.15);
+  color: white; cursor: pointer; font-size: 13px; font-weight: 600;
+  transition: all 0.15s;
+}
+.email-cta-btn:hover { background: rgba(255,255,255,0.25); }
+
 /* ── Career Phase (sidebar) ──────────────────────── */
 .phase-selector { display: flex; gap: 6px; margin-bottom: 8px; }
 .phase-btn {
