@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 const PHASE_THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -28,27 +28,6 @@ function findProvince(code) {
 
 export default function InputPanel({ params, onChange, careerPhase, onPhaseChange }) {
   const [province, setProvince] = useState('BC')
-
-  useEffect(() => {
-    if (!navigator.geolocation) return
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords: { latitude, longitude } }) => {
-        try {
-          const res  = await fetch(
-            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
-          )
-          const data = await res.json()
-          const code = data.principalSubdivisionCode?.split('-')[1]
-          const match = PROVINCES.find((p) => p.code === code)
-          if (match) {
-            setProvince(match.code)
-            onChange({ ...params, gstRate: match.rate })
-          }
-        } catch {}
-      },
-      () => {}
-    )
-  }, [])
 
   function handleProvince(e) {
     const p = findProvince(e.target.value)
