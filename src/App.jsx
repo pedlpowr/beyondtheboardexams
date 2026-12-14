@@ -10,7 +10,7 @@ import Wizard from './components/Wizard'
 import EmailCapture from './components/EmailCapture'
 
 const DEFAULTS = {
-  treatmentFeeGross: 136.50,
+  treatmentFeeGross: 135,
   gstRate: 5,
   patientsPerWeek: 20,
   weeksPerMonth: 4.33,
