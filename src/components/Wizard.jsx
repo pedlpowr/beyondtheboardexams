@@ -169,7 +169,7 @@ function buildSteps(answers) {
         placeholder: 'e.g. 2500',
         options: [
           { label: '$2,000 / mo', value: 2000 },
-          { label: '$2,500 / mo', value: 2500, sub: 'Most common' },
+          { label: '$2,500 / mo', value: 2500 },
           { label: '$3,000 / mo', value: 3000 },
           { label: '$3,500 / mo', value: 3500 },
         ],
@@ -187,7 +187,7 @@ function buildSteps(answers) {
       placeholder: 'e.g. 1600',
       options: [
         { label: '$1,200 / mo', value: 1200 },
-        { label: '$1,600 / mo', value: 1600, sub: 'Most common' },
+        { label: '$1,600 / mo', value: 1600 },
         { label: '$2,000 / mo', value: 2000 },
         { label: '$2,500 / mo', value: 2500 },
       ],
