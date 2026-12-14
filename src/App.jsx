@@ -70,7 +70,7 @@ export default function App() {
         <div className="header-inner">
           <div className="header-title-block">
             <h1>Beyond the Board Exams</h1>
-            <p className="header-sub">RMT Compensation Calculator — Split vs. Room Rental</p>
+            <p className="header-sub">RMT Compensation Calculator</p>
           </div>
           <div className="header-actions">
             <div className="toggle-group">
