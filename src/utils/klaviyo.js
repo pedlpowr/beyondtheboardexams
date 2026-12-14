@@ -84,6 +84,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
 
   if (!response.ok && response.status !== 202) {
     const text = await response.text()
+    console.error('Klaviyo error', response.status, text)
     throw new Error(`Klaviyo error ${response.status}: ${text}`)
   }
 
