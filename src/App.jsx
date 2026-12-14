@@ -36,6 +36,7 @@ export default function App() {
   const [showEmail, setShowEmail]         = useState(false)
   const [careerPhase, setCareerPhase]     = useState('early')
   const [mobileSidebar, setMobileSidebar] = useState(false)
+  const [resetKey, setResetKey]           = useState(0)
 
   function handleWizardComplete(wizardParams) {
     setParams(wizardParams)
@@ -47,6 +48,7 @@ export default function App() {
     setParams(DEFAULTS)
     setShowWizard(false)
     setShowEmail(false)
+    setResetKey((k) => k + 1)
   }
 
   return (
@@ -93,6 +95,7 @@ export default function App() {
       <div className="app-body">
         <aside className={`sidebar${mobileSidebar ? ' mobile-open' : ''}`}>
           <InputPanel
+            key={resetKey}
             params={params}
             onChange={setParams}
             careerPhase={careerPhase}
