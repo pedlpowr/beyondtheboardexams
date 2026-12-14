@@ -189,11 +189,14 @@ body {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
 }
-.field-input input[type="number"] {
+.field-input input[type="number"],
+.field-input select {
   flex: 1; border: none; outline: none; padding: 8px 10px;
   font-size: 14px; font-family: inherit; background: transparent;
-  min-width: 0; color: var(--text);
+  min-width: 0; color: var(--text); cursor: pointer;
+  appearance: none; -webkit-appearance: none;
 }
+.field-input select option { background: var(--surface-raised); color: var(--text); }
 .affix {
   padding: 8px 10px; background: var(--gray-50); color: var(--text-muted);
   font-size: 13px; border-right: 1px solid var(--border); flex-shrink: 0;
@@ -204,7 +207,7 @@ body {
 .split-display { display: flex; gap: 6px; margin: 8px 0 14px; }
 .split-pill { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
 .split-pill.therapist { background: var(--teal-100); color: var(--teal-700); }
-.split-pill.clinic    { background: rgba(251,191,36,0.15); color: var(--yellow-text); }
+.split-pill.clinic    { background: rgba(251,113,133,0.15); color: var(--orange-500); }
 
 .cap-row { margin-bottom: 14px; }
 .cap-toggle-label {

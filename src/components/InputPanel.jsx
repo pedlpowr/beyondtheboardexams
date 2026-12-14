@@ -1,10 +1,61 @@
+import { useState, useEffect } from 'react'
+
 const PHASE_THRESHOLDS = {
   early: { safe: 14, caution: 18 },
   mid:   { safe: 20, caution: 24 },
   late:  { safe: 16, caution: 20 },
 }
 
+const PROVINCES = [
+  { code: 'AB', name: 'Alberta',                 rate: 5  },
+  { code: 'BC', name: 'British Columbia',        rate: 5  },
+  { code: 'MB', name: 'Manitoba',                rate: 5  },
+  { code: 'NB', name: 'New Brunswick',           rate: 15 },
+  { code: 'NL', name: 'Newfoundland & Labrador', rate: 15 },
+  { code: 'NS', name: 'Nova Scotia',             rate: 15 },
+  { code: 'NT', name: 'Northwest Territories',   rate: 5  },
+  { code: 'NU', name: 'Nunavut',                 rate: 5  },
+  { code: 'ON', name: 'Ontario',                 rate: 13 },
+  { code: 'PE', name: 'Prince Edward Island',    rate: 15 },
+  { code: 'QC', name: 'Quebec',                  rate: 5  },
+  { code: 'SK', name: 'Saskatchewan',            rate: 5  },
+  { code: 'YT', name: 'Yukon',                   rate: 5  },
+]
+
+function findProvince(code) {
+  return PROVINCES.find((p) => p.code === code) ?? PROVINCES.find((p) => p.code === 'BC')
+}
+
 export default function InputPanel({ params, onChange, careerPhase, onPhaseChange }) {
+  const [province, setProvince] = useState('BC')
+
+  useEffect(() => {
+    if (!navigator.geolocation) return
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords: { latitude, longitude } }) => {
+        try {
+          const res  = await fetch(
+            `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+          )
+          const data = await res.json()
+          const code = data.principalSubdivisionCode?.split('-')[1]
+          const match = PROVINCES.find((p) => p.code === code)
+          if (match) {
+            setProvince(match.code)
+            onChange({ ...params, gstRate: match.rate })
+          }
+        } catch {}
+      },
+      () => {}
+    )
+  }, [])
+
+  function handleProvince(e) {
+    const p = findProvince(e.target.value)
+    setProvince(p.code)
+    onChange({ ...params, gstRate: p.rate })
+  }
+
   const set = (key) => (e) => {
     const val = parseFloat(e.target.value)
     if (!isNaN(val)) onChange({ ...params, [key]: val })
@@ -20,6 +71,8 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
   const capThresholdPts = params.capEnabled !== false
     ? ((params.capAmount / ((1 - params.splitRatio) * params.treatmentFeeGross)) / params.weeksPerMonth)
     : null
+
+  const currentProvince = findProvince(province)
 
   return (
     <div className="input-panel">
@@ -37,11 +90,23 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
             value={params.treatmentFeeGross} onChange={set('treatmentFeeGross')} />
         </Field>
 
-        <Field label="GST Rate" suffix="%"
-          hint="Federal goods & services tax applied to treatment fees. Currently 5% in Canada.">
-          <input type="number" step="0.5" min="0" max="20"
-            value={params.gstRate} onChange={set('gstRate')} />
-        </Field>
+        <div className="field">
+          <label>Province / Territory</label>
+          <div className="field-input">
+            <select value={province} onChange={handleProvince}>
+              {PROVINCES.map((p) => (
+                <option key={p.code} value={p.code}>
+                  {p.name} — {p.rate}% {p.rate === 5 ? 'GST' : 'HST'}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="field-hint">
+            {currentProvince.rate === 5
+              ? `${currentProvince.name}: 5% GST applies to treatment fees.`
+              : `${currentProvince.name}: ${currentProvince.rate}% HST applies to treatment fees.`}
+          </p>
+        </div>
 
         <Field label="Weeks per Month"
           hint="Average working weeks/month. 52 ÷ 12 = 4.33, the standard accounting convention.">
@@ -141,7 +206,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         {(() => {
           const t = PHASE_THRESHOLDS[careerPhase]
           const pts = params.patientsPerWeek
-          if (pts <= t.safe) return <p className="field-hint phase-hint-green">Within the sustainable range for this phase. See Career Guide tab for details.</p>
+          if (pts <= t.safe)    return <p className="field-hint phase-hint-green">Within the sustainable range for this phase. See Career Guide tab for details.</p>
           if (pts <= t.caution) return <p className="field-hint phase-hint-yellow">Approaching the caution zone for this phase. See Career Guide tab.</p>
           return <p className="field-hint phase-hint-orange">Above the recommended range for this career phase. See Career Guide tab.</p>
         })()}
