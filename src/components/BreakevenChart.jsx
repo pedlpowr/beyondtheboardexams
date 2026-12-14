@@ -7,7 +7,7 @@ import { buildChartData, calcBreakevenCaseload, fmt } from '../utils/calculation
 const COLORS = {
   capped:   '#0d9488',
   uncapped: '#3b82f6',
-  rent:     '#f59e0b',
+  rent:     '#fb7185',
   current:  '#6366f1',
 }
 
