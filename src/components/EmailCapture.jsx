@@ -3,7 +3,7 @@ import { subscribeToKlaviyo } from '../utils/klaviyo'
 import { calcMonthly, fmt } from '../utils/calculations'
 
 export default function EmailCapture({ params, careerPhase, onDismiss }) {
-  const [email, setEmail]     = useState('')
+  const [email, setEmail]     = useState(() => localStorage.getItem('rmt_email') ?? '')
   const [status, setStatus]   = useState('idle') // idle | loading | success | error
   const [error, setError]     = useState('')
 
@@ -20,6 +20,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
     setError('')
     try {
       await subscribeToKlaviyo(email, params, careerPhase)
+      localStorage.setItem('rmt_email', email)
       setStatus('success')
     } catch (err) {
       setStatus('error')
