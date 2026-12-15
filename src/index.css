@@ -103,7 +103,7 @@ body {
   padding: 3px; gap: 2px;
 }
 .toggle-btn {
-  padding: 5px 14px; border-radius: 4px; border: none;
+  padding: 0 14px; height: 30px; border-radius: 4px; border: none;
   font-size: 12px; font-weight: 500; cursor: pointer;
   color: var(--text-muted); background: transparent;
   font-family: inherit; transition: all 0.12s;
@@ -115,7 +115,7 @@ body {
 .toggle-btn:hover:not(.active) { color: var(--text); }
 
 .email-cta-btn {
-  padding: 6px 14px; border-radius: var(--radius-sm);
+  padding: 0 14px; height: 30px; border-radius: var(--radius-sm);
   border: 1px solid var(--accent); background: var(--accent);
   color: var(--bg); cursor: pointer; font-size: 12px; font-weight: 700;
   font-family: inherit; transition: all 0.12s; letter-spacing: 0.01em;
@@ -123,7 +123,7 @@ body {
 .email-cta-btn:hover { background: var(--teal-700); border-color: var(--teal-700); }
 
 .wizard-relaunch-btn {
-  padding: 6px 13px; border-radius: var(--radius-sm);
+  padding: 0 13px; height: 30px; border-radius: var(--radius-sm);
   border: 1px solid var(--accent-border); background: var(--accent-bg);
   color: var(--accent); cursor: pointer; font-size: 12px; font-weight: 600;
   font-family: inherit; transition: all 0.12s;
@@ -131,7 +131,7 @@ body {
 .wizard-relaunch-btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
 .reset-btn {
-  padding: 6px 13px; border-radius: var(--radius-sm);
+  padding: 0 13px; height: 30px; border-radius: var(--radius-sm);
   border: 1px solid var(--border); background: transparent;
   color: var(--text-muted); cursor: pointer; font-size: 12px; font-family: inherit;
   transition: all 0.12s;
