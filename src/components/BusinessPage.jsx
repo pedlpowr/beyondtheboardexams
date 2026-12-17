@@ -34,12 +34,12 @@ export default function BusinessPage() {
               <tr>
                 <td className="biz-feature-col">Setup &amp; Approval</td>
                 <td>~$40 (business name registration); no regulatory approval required</td>
-                <td>~$350 to incorporate + CCHPBC HPC Permit required; BC lawyer Certificate of Solicitor needed</td>
+                <td>~$350–$380 BC incorporation + $150 CCHPBC HPC Permit application ($75/yr renewal); BC lawyer Certificate of Solicitor required; allow 6–8 weeks to process</td>
               </tr>
               <tr>
                 <td className="biz-feature-col">Ownership Rules</td>
                 <td>No restrictions — anyone can be a sole proprietor</td>
-                <td>Voting shares must be held by a licensed RMT; non-voting shares may be held by family members</td>
+                <td>All voting shareholders AND all Directors and Officers must be CCHPBC licensees; non-voting shares may be held by family members. Note: "RMT" cannot be used in a BC company name — it is reserved for Registered Music Teachers by BC Registries</td>
               </tr>
               <tr>
                 <td className="biz-feature-col">Liability Protection</td>
@@ -49,7 +49,7 @@ export default function BusinessPage() {
               <tr>
                 <td className="biz-feature-col">Ongoing Admin</td>
                 <td>Minimal — no annual corporate filings, no T2 return, no shareholders register</td>
-                <td>Annual corporate return, T2 corporate tax return + personal T1, CCHPBC permit renewal, separate bank account required</td>
+                <td>Annual corporate return ($43/yr), T2 corporate tax return + personal T1, CCHPBC permit renewal ($75/yr), separate bank account required</td>
               </tr>
             </tbody>
           </table>
@@ -78,10 +78,10 @@ export default function BusinessPage() {
             <div className="biz-col-heading biz-col-heading-blue">Health Profession Corporation (HPC)</div>
             <p>
               In BC, RMTs cannot form a standard numbered company. Instead, you must incorporate as a
-              Health Profession Corporation under the Health Professions Act, then obtain an HPC Permit
-              from the College of Complementary Health Professionals of BC (CCHPBC). A BC lawyer must
-              provide a Certificate of Solicitor confirming the articles of incorporation comply with
-              the Act.
+              Health Profession Corporation under the Health Professions and Occupations Act, then obtain
+              an HPC Permit from the College of Complementary Health Professionals of BC (CCHPBC). A BC
+              lawyer must provide a Certificate of Solicitor confirming the articles of incorporation
+              comply with the Act. Budget 6–8 weeks for the permit application to process.
             </p>
             <p style={{ marginTop: 12 }}>
               Once incorporated, the corporation earns the clinical revenue. You draw income from the
