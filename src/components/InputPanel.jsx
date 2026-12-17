@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const PHASE_THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -35,16 +35,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
     onChange({ ...params, gstRate: p.rate })
   }
 
-  const set = (key) => (e) => {
-    const val = parseFloat(e.target.value)
-    if (!isNaN(val)) onChange({ ...params, [key]: val })
-  }
-
-  const setInt = (key) => (e) => {
-    const val = parseInt(e.target.value, 10)
-    if (!isNaN(val)) onChange({ ...params, [key]: val })
-  }
-
+  const set    = (key) => (v) => onChange({ ...params, [key]: v })
   const toggle = (key) => () => onChange({ ...params, [key]: !params[key] })
 
   const capThresholdPts = params.capEnabled !== false
@@ -65,7 +56,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           prefix="$"
           hint="What you charge per 60-min session, taxes included. Default: $130 base + $6.50 GST."
         >
-          <input type="number" step="0.50" min="50" max="300"
+          <NumericInput type="number" step="0.50" min="50" max="300"
             value={params.treatmentFeeGross} onChange={set('treatmentFeeGross')} />
         </Field>
 
@@ -89,7 +80,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
 
         <Field label="Weeks per Month"
           hint="Average working weeks/month. 52 ÷ 12 = 4.33, the standard accounting convention.">
-          <input type="number" step="0.01" min="1" max="6"
+          <NumericInput type="number" step="0.01" min="1" max="6"
             value={parseFloat(params.weeksPerMonth.toFixed(4))} onChange={set('weeksPerMonth')} />
         </Field>
       </section>
@@ -99,12 +90,10 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
 
         <Field label="Therapist Share" suffix="%"
           hint="Your cut of each treatment's gross revenue. The clinic keeps the remainder as their fee, which covers overhead included under the split model.">
-          <input type="number" step="1" min="50" max="95"
+          <NumericInput type="number" step="1" min="50" max="95"
+            parse={(s) => parseInt(s, 10)}
             value={Math.round(params.splitRatio * 100)}
-            onChange={(e) => {
-              const v = parseInt(e.target.value, 10)
-              if (!isNaN(v)) onChange({ ...params, splitRatio: v / 100 })
-            }} />
+            onChange={(v) => onChange({ ...params, splitRatio: v / 100 })} />
         </Field>
 
         <div className="split-display">
@@ -130,7 +119,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
             hint={capThresholdPts && isFinite(capThresholdPts)
               ? `Cap triggers at ~${capThresholdPts.toFixed(1)} pts/wk. Above that, all extra revenue goes to you.`
               : 'Set the maximum monthly clinic fee.'}>
-            <input type="number" step="100" min="0" max="10000"
+            <NumericInput type="number" step="100" min="0" max="10000"
               value={params.capAmount} onChange={set('capAmount')} />
           </Field>
         )}
@@ -141,13 +130,13 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
 
         <Field label="Monthly Rent" prefix="$"
           hint="Fixed fee you pay the clinic regardless of how many patients you see that month.">
-          <input type="number" step="100" min="0" max="10000"
+          <NumericInput type="number" step="100" min="0" max="10000"
             value={params.roomRent} onChange={set('roomRent')} />
         </Field>
 
         <Field label="Self-Paid Overhead / mo" prefix="$"
           hint="Items you'd cover yourself under a room rental — linens, oil, Jane software (~$74), laundry, reception. These are included under the split model.">
-          <input type="number" step="50" min="0" max="5000"
+          <NumericInput type="number" step="50" min="0" max="5000"
             value={params.selfPaidOverhead} onChange={set('selfPaidOverhead')} />
         </Field>
       </section>
@@ -161,7 +150,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           </p>
           <input type="range" min="1" max="35" step="1"
             value={params.patientsPerWeek}
-            onChange={setInt('patientsPerWeek')} className="slider" />
+            onChange={(e) => set('patientsPerWeek')(parseInt(e.target.value, 10))} className="slider" />
           <span className="slider-value">{params.patientsPerWeek} pts / wk</span>
         </div>
       </section>
@@ -201,4 +190,30 @@ function Field({ label, prefix, suffix, hint, children }) {
       {hint && <p className="field-hint">{hint}</p>}
     </div>
   )
+}
+
+function NumericInput({ value, parse = parseFloat, onChange, ...props }) {
+  const [raw, setRaw] = useState(() => String(value))
+
+  useEffect(() => {
+    // Only sync from parent if the value changed externally (e.g. Reset),
+    // not when our own typing caused the update.
+    setRaw((cur) => {
+      const parsed = parse(cur)
+      if (!isNaN(parsed) && parsed === value) return cur
+      return String(value)
+    })
+  }, [value, parse])
+
+  function handleChange(e) {
+    setRaw(e.target.value)
+    const num = parse(e.target.value)
+    if (!isNaN(num)) onChange(num)
+  }
+
+  function handleBlur() {
+    setRaw((cur) => (isNaN(parse(cur)) ? String(value) : cur))
+  }
+
+  return <input {...props} value={raw} onChange={handleChange} onBlur={handleBlur} />
 }

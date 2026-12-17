@@ -919,12 +919,34 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 }
 
 @media print {
+  /* Reset CSS variables to light theme — all var()-based dark overrides inherit these */
+  :root {
+    --bg:             #fff;
+    --surface:        #f8fafc;
+    --surface-raised: #f1f5f9;
+    --border:         #e2e8f0;
+    --text:           #0f172a;
+    --text-muted:     #64748b;
+    --accent:         #0d9488;
+    --teal-50:        #f0fdfa;
+    --teal-100:       #ccfbf1;
+    --teal-500:       #0d9488;
+    --green-50:       #f0fdf4;
+    --green-100:      #dcfce7;
+    --green-600:      #16a34a;
+    --orange-50:      #fff7ed;
+    --orange-100:     #ffedd5;
+    --orange-500:     #ea580c;
+  }
   .no-print { display: none !important; }
-  body.report-mode { background: #fff !important; }
+  body { background: #fff !important; }
   .report-page { padding: 10px; max-width: 100%; }
   .report-section { page-break-inside: avoid; }
   .report-table-scroll { overflow: visible; }
   .report-stat-cards { grid-template-columns: repeat(4, 1fr); }
+  /* Restore table cell backgrounds to white for print */
+  .page-shell-body .report-table td { background: #fff !important; }
+  .page-shell-body .report-table tr:nth-child(even) td { background: #f8fafc !important; }
 }
 
 /* ── Site Nav ──────────────────────────────────── */
@@ -1151,3 +1173,19 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .page-shell-body .report-table tr:nth-child(even) td { background: var(--surface-raised) !important; }
 .page-shell-body .report-table tr:hover td { background: var(--teal-50) !important; }
 .page-shell-body .biz-feature-col { white-space: normal; vertical-align: top; }
+
+/* Report page — dark */
+.page-shell-body .report-actions { display: flex; justify-content: flex-end; }
+.page-shell-body .report-stat-card { background: var(--surface); border-color: var(--border); border-top-color: var(--border); }
+.page-shell-body .report-stat-card.rsc-featured { background: var(--teal-50); border-color: var(--teal-100); border-top-color: var(--teal-500); }
+.page-shell-body .rsc-label { color: var(--text-muted); }
+.page-shell-body .rsc-value { color: var(--text); }
+.page-shell-body .rsc-featured .rsc-value { color: var(--accent); }
+.page-shell-body .rsc-green { color: var(--green-600); }
+.page-shell-body .rsc-sub { color: var(--text-muted); }
+.page-shell-body .report-params-table td:first-child { color: var(--text); background: var(--surface-raised) !important; }
+.page-shell-body .rpt-capped-cell { background: var(--teal-50) !important; color: var(--accent); }
+.page-shell-body .rpt-green { color: var(--green-600); }
+.page-shell-body .report-table-note { color: var(--text-muted); }
+.page-shell-body .report-recipient { color: var(--text); }
+.page-shell-body .report-date { color: var(--text-muted); }

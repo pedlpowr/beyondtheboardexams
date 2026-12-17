@@ -2,6 +2,21 @@ import { useState } from 'react'
 import { subscribeToKlaviyo } from '../utils/klaviyo'
 import { calcMonthly, fmt } from '../utils/calculations'
 
+function buildReportUrl(params, firstName) {
+  const p = {
+    view:     'report',
+    fee:      params.treatmentFeeGross,
+    split:    Math.round(params.splitRatio * 100),
+    capamt:   params.capAmount,
+    rent:     params.roomRent,
+    overhead: params.selfPaidOverhead,
+    gst:      params.gstRate,
+    wpm:      params.weeksPerMonth,
+  }
+  if (firstName) p.name = firstName
+  return '/?' + new URLSearchParams(p).toString()
+}
+
 export default function EmailCapture({ params, careerPhase, onDismiss }) {
   const [firstName, setFirstName] = useState(() => localStorage.getItem('rmt_name') ?? '')
   const [email, setEmail]         = useState(() => localStorage.getItem('rmt_email') ?? '')
@@ -31,6 +46,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
   }
 
   if (status === 'success') {
+    const reportUrl = buildReportUrl(params, firstName)
     return (
       <div className="ec-overlay">
         <div className="ec-card">
@@ -39,7 +55,10 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
           <p className="ec-sub">
             Your personalized summary is on its way to <strong>{email}</strong>.
           </p>
-          <button className="ec-primary-btn" onClick={onDismiss}>
+          <a href={reportUrl} className="ec-primary-btn" style={{ textDecoration: 'none', textAlign: 'center' }}>
+            View your report
+          </a>
+          <button className="ec-skip" onClick={onDismiss}>
             Go to calculator
           </button>
         </div>

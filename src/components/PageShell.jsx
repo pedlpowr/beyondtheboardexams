@@ -1,13 +1,13 @@
 import SiteNav from './SiteNav'
 
-export default function PageShell({ current, children }) {
+export default function PageShell({ current, subtitle = 'RMT Career Resources', children }) {
   return (
     <div className="app">
-      <header className="app-header">
+      <header className="app-header no-print">
         <div className="header-inner">
           <div className="header-title-block">
             <h1>Beyond the Board Exams</h1>
-            <p className="header-sub">RMT Career Resources</p>
+            <p className="header-sub">{subtitle}</p>
           </div>
         </div>
         <SiteNav current={current} dark />

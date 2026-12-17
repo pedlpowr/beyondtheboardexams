@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import PageShell from './PageShell'
 
 const fmt = (n, d = 2) =>
   '$' + n.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -50,11 +50,6 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
     daysPerWeek       = 4,
   } = params
 
-  useEffect(() => {
-    document.body.classList.add('report-mode')
-    return () => document.body.classList.remove('report-mode')
-  }, [])
-
   const clinicRatio       = 1 - splitRatio
   const preGstFee         = treatmentFeeGross / (1 + gstRate / 100)
   const capThresholdGross = capAmount / clinicRatio
@@ -79,9 +74,9 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   const today     = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
 
   return (
+    <PageShell current={null} subtitle="RMT Compensation Calculator">
     <div className="report-page">
       <div className="report-actions no-print">
-        <a href="/" className="report-back-link">← Back to calculator</a>
         <button className="report-print-btn" onClick={() => window.print()}>Print / Save PDF</button>
       </div>
 
@@ -264,5 +259,6 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
         <p>Generated {today}</p>
       </footer>
     </div>
+    </PageShell>
   )
 }
