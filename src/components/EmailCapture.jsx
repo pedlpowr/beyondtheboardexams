@@ -3,9 +3,10 @@ import { subscribeToKlaviyo } from '../utils/klaviyo'
 import { calcMonthly, fmt } from '../utils/calculations'
 
 export default function EmailCapture({ params, careerPhase, onDismiss }) {
-  const [email, setEmail]     = useState(() => localStorage.getItem('rmt_email') ?? '')
-  const [status, setStatus]   = useState('idle') // idle | loading | success | error
-  const [error, setError]     = useState('')
+  const [firstName, setFirstName] = useState(() => localStorage.getItem('rmt_name') ?? '')
+  const [email, setEmail]         = useState(() => localStorage.getItem('rmt_email') ?? '')
+  const [status, setStatus]       = useState('idle') // idle | loading | success | error
+  const [error, setError]         = useState('')
 
   const result    = calcMonthly(params)
   const splitWins = result.therapistNetCapped >= result.therapistNetRent
@@ -19,8 +20,9 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
     setStatus('loading')
     setError('')
     try {
-      await subscribeToKlaviyo(email, params, careerPhase)
+      await subscribeToKlaviyo(email, params, careerPhase, firstName)
       localStorage.setItem('rmt_email', email)
+      if (firstName) localStorage.setItem('rmt_name', firstName)
       setStatus('success')
     } catch (err) {
       setStatus('error')
@@ -33,7 +35,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
       <div className="ec-overlay">
         <div className="ec-card">
           <div className="ec-success-icon">✓</div>
-          <h2 className="ec-title">Check your inbox</h2>
+          <h2 className="ec-title">{firstName ? `Check your inbox, ${firstName}` : 'Check your inbox'}</h2>
           <p className="ec-sub">
             Your personalized summary is on its way to <strong>{email}</strong>.
           </p>
@@ -68,11 +70,18 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
 
         <h2 className="ec-title">Want this emailed to you?</h2>
         <p className="ec-sub">
-          Get a personalized summary of your results plus the career sustainability
-          guide — free, no spam.
+          Get a personalized summary of your results sent straight to your inbox — free, no spam.
         </p>
 
         <form onSubmit={handleSubmit} className="ec-form">
+          <input
+            type="text"
+            placeholder="First name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            className="ec-input"
+            autoFocus
+          />
           <input
             type="email"
             required
@@ -80,7 +89,6 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="ec-input"
-            autoFocus
           />
           <button
             type="submit"

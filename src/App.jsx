@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import InputPanel from './components/InputPanel'
+import SiteNav from './components/SiteNav'
 import SummaryCards from './components/SummaryCards'
 import ComparisonTable from './components/ComparisonTable'
 import BreakevenChart from './components/BreakevenChart'
 import BreakevenFinder from './components/BreakevenFinder'
 import InsightStrip from './components/InsightStrip'
-import CareerGuide from './components/CareerGuide'
 import Wizard from './components/Wizard'
 import EmailCapture from './components/EmailCapture'
 
@@ -25,7 +25,6 @@ const TABS = [
   { key: 'overview',  label: 'Chart' },
   { key: 'table',     label: 'Table' },
   { key: 'breakeven', label: 'Breakeven' },
-  { key: 'guide',     label: 'Guide' },
 ]
 
 function paramsFromUrl() {
@@ -49,13 +48,14 @@ export default function App() {
   const [params, setParams]               = useState(urlParams ?? DEFAULTS)
   const [annual, setAnnual]               = useState(false)
   const [activeTab, setActiveTab]         = useState('overview')
-  const [showWizard, setShowWizard]       = useState(!urlParams)
+  const [showWizard, setShowWizard]       = useState(!urlParams && !localStorage.getItem('rmt_visited'))
   const [showEmail, setShowEmail]         = useState(false)
   const [careerPhase, setCareerPhase]     = useState('early')
   const [mobileSidebar, setMobileSidebar] = useState(false)
   const [resetKey, setResetKey]           = useState(0)
 
   function handleWizardComplete(wizardParams) {
+    localStorage.setItem('rmt_visited', '1')
     setParams(wizardParams)
     setShowWizard(false)
     setShowEmail(true)
@@ -73,7 +73,7 @@ export default function App() {
       {showWizard && (
         <Wizard
           onComplete={handleWizardComplete}
-          onSkip={() => setShowWizard(false)}
+          onSkip={() => { localStorage.setItem('rmt_visited', '1'); setShowWizard(false) }}
         />
       )}
 
@@ -85,7 +85,7 @@ export default function App() {
         />
       )}
 
-      <header className="app-header">
+      <header className="app-header app-header-calc">
         <div className="header-inner">
           <div className="header-title-block">
             <h1>Beyond the Board Exams</h1>
@@ -99,14 +99,17 @@ export default function App() {
             <button className="email-cta-btn hide-mobile" onClick={() => setShowEmail(true)}>Email Results</button>
             <button className="wizard-relaunch-btn hide-mobile" onClick={() => setShowWizard(true)}>Wizard</button>
             <button className="reset-btn hide-mobile" onClick={reset}>Reset</button>
-            <button
-              className="mobile-inputs-btn show-mobile"
-              onClick={() => setMobileSidebar((v) => !v)}
-            >
-              {mobileSidebar ? '✕ Close' : '⚙ Inputs'}
-            </button>
+            <div className="toggle-group show-mobile">
+              <button
+                className="toggle-btn toggle-btn-highlight"
+                onClick={() => setMobileSidebar((v) => !v)}
+              >
+                {mobileSidebar ? 'Close' : 'Inputs'}
+              </button>
+            </div>
           </div>
         </div>
+        <SiteNav current={null} dark />
       </header>
 
       <div className="app-body">
@@ -119,7 +122,7 @@ export default function App() {
             onPhaseChange={setCareerPhase}
           />
           <div className="mobile-sidebar-footer show-mobile">
-            <button className="email-cta-btn" onClick={() => { setShowEmail(true); setMobileSidebar(false) }}>✉ Email my results</button>
+            <button className="email-cta-btn" onClick={() => { setShowEmail(true); setMobileSidebar(false) }}>Email my results</button>
             <button className="wizard-relaunch-btn" onClick={() => { setShowWizard(true); setMobileSidebar(false) }}>Setup Wizard</button>
             <button className="reset-btn" onClick={reset}>Reset</button>
           </div>
@@ -141,7 +144,6 @@ export default function App() {
                 onClick={() => setActiveTab(t.key)}
               >
                 {t.label}
-                {t.key === 'guide' && <span className="tab-dot" />}
               </button>
             ))}
           </nav>
@@ -149,13 +151,6 @@ export default function App() {
           {activeTab === 'overview'  && <BreakevenChart params={params} />}
           {activeTab === 'table'     && <ComparisonTable params={params} annual={annual} />}
           {activeTab === 'breakeven' && <BreakevenFinder params={params} />}
-          {activeTab === 'guide'     && (
-            <CareerGuide
-              params={params}
-              careerPhase={careerPhase}
-              onPhaseChange={setCareerPhase}
-            />
-          )}
         </main>
       </div>
     </div>

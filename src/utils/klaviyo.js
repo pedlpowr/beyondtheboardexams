@@ -7,7 +7,7 @@ function money(n) {
   return n.toLocaleString('en-CA', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
 }
 
-export async function subscribeToKlaviyo(email, params, careerPhase) {
+export async function subscribeToKlaviyo(email, params, careerPhase, firstName = '') {
   const result = calcMonthly(params)
 
   const netSplitCapped  = Math.round(result.therapistNetCapped)
@@ -17,6 +17,20 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
   const splitWins       = netSplitCapped >= netRental
   const betterOption    = splitWins ? 'Capped Split' : 'Room Rental'
   const worseOption     = splitWins ? 'Room Rental' : 'Capped Split'
+
+  const reportParams = {
+    view:     'report',
+    fee:      params.treatmentFeeGross,
+    split:    Math.round(params.splitRatio * 100),
+    capamt:   params.capAmount,
+    rent:     params.roomRent,
+    overhead: params.selfPaidOverhead,
+    gst:      params.gstRate,
+    wpm:      params.weeksPerMonth,
+  }
+  if (firstName) reportParams.name = firstName
+
+  const reportUrl = 'https://beyondtheboardexams.ca/?' + new URLSearchParams(reportParams).toString()
 
   const calculatorUrl = 'https://beyondtheboardexams.ca/?' + new URLSearchParams({
     fee:      params.treatmentFeeGross,
@@ -31,6 +45,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
   }).toString()
 
   const eventProps = {
+    first_name:           firstName || '',
     patients_per_week:    params.patientsPerWeek,
     career_phase:         careerPhase,
     better_option:        betterOption,
@@ -43,6 +58,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
     rental_annual:        money(netRental * 12),
     gross_monthly_fmt:    money(Math.round(result.grossMonthly)),
     calculator_url:       calculatorUrl,
+    report_url:           reportUrl,
   }
 
   const profileProps = {
@@ -79,7 +95,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase) {
             profile: {
               data: {
                 type: 'profile',
-                attributes: { email, properties: profileProps },
+                attributes: { email, first_name: firstName || undefined, properties: profileProps },
               },
             },
           },
