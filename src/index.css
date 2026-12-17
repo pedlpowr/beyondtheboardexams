@@ -1146,6 +1146,8 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .page-shell-body .biz-rule-card p { color: var(--text-muted); }
 .page-shell-body .report-table td {
   background: var(--surface) !important; color: var(--text); border-color: var(--border);
+  white-space: normal; vertical-align: top;
 }
 .page-shell-body .report-table tr:nth-child(even) td { background: var(--surface-raised) !important; }
 .page-shell-body .report-table tr:hover td { background: var(--teal-50) !important; }
+.page-shell-body .biz-feature-col { white-space: normal; vertical-align: top; }
