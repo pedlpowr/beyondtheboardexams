@@ -1078,6 +1078,43 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
   font-weight: 600; color: #1e293b;
   background: #f1f5f9 !important; min-width: 160px; white-space: nowrap;
 }
+/* Comparison blocks (sections 1 & 3) */
+.biz-compare { display: flex; flex-direction: column; gap: 8px; }
+.biz-compare-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; margin-left: 148px;
+}
+.biz-compare-header-sole,
+.biz-compare-header-hpc {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 0 14px 6px;
+}
+.biz-compare-header-sole { color: #0a5952; }
+.biz-compare-header-hpc  { color: #1e3a5f; }
+.biz-compare-row {
+  display: flex; align-items: stretch;
+  border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;
+}
+.biz-compare-feature {
+  flex: 0 0 148px; padding: 12px 14px;
+  font-size: 12px; font-weight: 700; color: #1e293b;
+  background: #f1f5f9;
+  display: flex; align-items: center;
+  border-right: 1px solid #e2e8f0;
+}
+.biz-compare-cols { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+.biz-compare-cell {
+  padding: 12px 14px; font-size: 13px; color: #475569; line-height: 1.55;
+}
+.biz-compare-cell-sole { border-right: 1px solid #e2e8f0; }
+.biz-compare-cell-label {
+  display: none;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.biz-compare-cell-sole .biz-compare-cell-label { color: #0a5952; }
+.biz-compare-cell-hpc  .biz-compare-cell-label { color: #1e40af; }
+
 .biz-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .biz-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; }
 .biz-col-heading {
@@ -1111,6 +1148,15 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 @media (max-width: 640px) {
   .biz-two-col, .biz-rule-grid, .guide-arc { grid-template-columns: 1fr; }
   .guide-controls { gap: 14px; }
+
+  .biz-compare-header { display: none; }
+  .biz-compare-row { flex-direction: column; }
+  .biz-compare-feature {
+    flex: none; border-right: none; border-bottom: 1px solid #e2e8f0;
+  }
+  .biz-compare-cols { grid-template-columns: 1fr; }
+  .biz-compare-cell-sole { border-right: none; border-bottom: 1px solid #e2e8f0; }
+  .biz-compare-cell-label { display: block; }
 }
 
 /* ── Dark content pages (Career Guide & Business Structure) ─── */
@@ -1158,6 +1204,14 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .page-shell-body .guide-sources { color: var(--text-muted); background: var(--surface); border-color: var(--border); }
 
 /* Business — dark */
+.page-shell-body .biz-compare-row { border-color: var(--border); }
+.page-shell-body .biz-compare-feature { background: var(--surface-raised); color: var(--text); border-right-color: var(--border); border-bottom-color: var(--border); }
+.page-shell-body .biz-compare-cell { color: var(--text-muted); }
+.page-shell-body .biz-compare-cell-sole { border-right-color: var(--border); border-bottom-color: var(--border); }
+.page-shell-body .biz-compare-header-sole { color: var(--accent); }
+.page-shell-body .biz-compare-header-hpc  { color: var(--blue-600); }
+.page-shell-body .biz-compare-cell-sole .biz-compare-cell-label { color: var(--accent); }
+.page-shell-body .biz-compare-cell-hpc  .biz-compare-cell-label { color: var(--blue-600); }
 .page-shell-body .biz-feature-col { color: var(--text); background: var(--surface-raised) !important; }
 .page-shell-body .biz-col { background: var(--surface); border-color: var(--border); }
 .page-shell-body .biz-col-heading-green { color: var(--accent); }

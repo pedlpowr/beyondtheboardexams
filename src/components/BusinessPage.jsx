@@ -16,43 +16,52 @@ export default function BusinessPage() {
       {/* 1. Core Structural Differences */}
       <section className="report-section">
         <h2 className="report-section-heading">1. Core Structural Differences</h2>
-        <div className="report-table-scroll">
-          <table className="report-table">
-            <thead>
-              <tr>
-                <th className="biz-feature-col" style={{ background: '#475569' }}>Feature</th>
-                <th className="rpt-th-capped">Sole Proprietorship</th>
-                <th className="rpt-th-rental">Health Profession Corporation (HPC)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="biz-feature-col">Legal Entity</td>
-                <td>Not a separate legal entity — you and the business are the same person in law</td>
-                <td>Separate legal entity; the corporation holds assets and contracts independently</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Setup &amp; Approval</td>
-                <td>~$40 (business name registration); no regulatory approval required</td>
-                <td>~$350–$380 BC incorporation + $150 CCHPBC HPC Permit application ($75/yr renewal); BC lawyer Certificate of Solicitor required; allow 6–8 weeks to process</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Ownership Rules</td>
-                <td>No restrictions — anyone can be a sole proprietor</td>
-                <td>All voting shareholders AND all Directors and Officers must be CCHPBC licensees; non-voting shares may be held by family members. Note: "RMT" cannot be used in a BC company name — it is reserved for Registered Music Teachers by BC Registries</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Liability Protection</td>
-                <td>None — personal assets fully exposed to business creditors</td>
-                <td>Commercial liability shielded by the corporation, but personal RMT professional liability insurance still required</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Ongoing Admin</td>
-                <td>Minimal — no annual corporate filings, no T2 return, no shareholders register</td>
-                <td>Annual corporate return ($43/yr), T2 corporate tax return + personal T1, CCHPBC permit renewal ($75/yr), separate bank account required</td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="biz-compare">
+          <div className="biz-compare-header">
+            <div className="biz-compare-header-sole">Sole Proprietorship</div>
+            <div className="biz-compare-header-hpc">Health Profession Corporation</div>
+          </div>
+          {[
+            {
+              feature: 'Legal Entity',
+              sole: 'Not a separate legal entity — you and the business are the same person in law.',
+              hpc:  'Separate legal entity; the corporation holds assets and contracts independently.',
+            },
+            {
+              feature: 'Setup & Approval',
+              sole: '~$40 (business name registration); no regulatory approval required.',
+              hpc:  '~$350–$380 BC incorporation + $150 CCHPBC HPC Permit application ($75/yr renewal); BC lawyer Certificate of Solicitor required; allow 6–8 weeks to process.',
+            },
+            {
+              feature: 'Ownership Rules',
+              sole: 'No restrictions — anyone can be a sole proprietor.',
+              hpc:  'All voting shareholders AND all Directors and Officers must be CCHPBC licensees; non-voting shares may be held by family members. Note: "RMT" cannot be used in a BC company name — it is reserved for Registered Music Teachers by BC Registries.',
+            },
+            {
+              feature: 'Liability Protection',
+              sole: 'None — personal assets fully exposed to business creditors.',
+              hpc:  'Commercial liability shielded by the corporation, but personal RMT professional liability insurance still required.',
+            },
+            {
+              feature: 'Ongoing Admin',
+              sole: 'Minimal — no annual corporate filings, no T2 return, no shareholders register.',
+              hpc:  'Annual corporate return ($43/yr), T2 corporate tax return + personal T1, CCHPBC permit renewal ($75/yr), separate bank account required.',
+            },
+          ].map(({ feature, sole, hpc }) => (
+            <div key={feature} className="biz-compare-row">
+              <div className="biz-compare-feature">{feature}</div>
+              <div className="biz-compare-cols">
+                <div className="biz-compare-cell biz-compare-cell-sole">
+                  <span className="biz-compare-cell-label">Sole Prop</span>
+                  {sole}
+                </div>
+                <div className="biz-compare-cell biz-compare-cell-hpc">
+                  <span className="biz-compare-cell-label">HPC</span>
+                  {hpc}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -96,48 +105,57 @@ export default function BusinessPage() {
       {/* 3. Tax Impact Breakdown */}
       <section className="report-section">
         <h2 className="report-section-heading">3. Tax Impact Breakdown</h2>
-        <div className="report-table-scroll">
-          <table className="report-table">
-            <thead>
-              <tr>
-                <th className="biz-feature-col" style={{ background: '#475569' }}>Tax Factor</th>
-                <th className="rpt-th-capped">Sole Proprietorship</th>
-                <th className="rpt-th-rental">Health Profession Corporation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="biz-feature-col">Tax Returns</td>
-                <td>T1 personal return only (Schedule T2125 for business income)</td>
-                <td>T2 corporate return + T1 personal return each year</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Tax Rates</td>
-                <td>~20–53.5% depending on total personal income (BC combined marginal rates)</td>
-                <td>~11% on income retained in the corporation (BC small business deduction rate)</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">Tax Deferral</td>
-                <td>None — all income taxed in the year earned at personal rates</td>
-                <td>Significant — income left in the corp is taxed at ~11%; personal tax only when you withdraw it</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">How You Get Paid</td>
-                <td>Owner draws — all profit flows through to personal income automatically</td>
-                <td>Salary, dividends, or a mix — you choose timing and amount each year</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">CPP Contributions</td>
-                <td>Mandatory — both employee and employer portions (self-employed rate ~11.9% on net earnings up to ceiling)</td>
-                <td>Flexible — salary triggers CPP; dividends do not. Some choose minimal salary to reduce CPP costs (at the cost of future CPP benefits)</td>
-              </tr>
-              <tr>
-                <td className="biz-feature-col">GST/HST</td>
-                <td>Both exempt for clinical RMT services. Register if providing non-exempt services over $30k/yr</td>
-                <td>Both exempt for clinical RMT services. Register if providing non-exempt services over $30k/yr</td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="biz-compare">
+          <div className="biz-compare-header">
+            <div className="biz-compare-header-sole">Sole Proprietorship</div>
+            <div className="biz-compare-header-hpc">Health Profession Corporation</div>
+          </div>
+          {[
+            {
+              feature: 'Tax Returns',
+              sole: 'T1 personal return only (Schedule T2125 for business income).',
+              hpc:  'T2 corporate return + T1 personal return each year.',
+            },
+            {
+              feature: 'Tax Rates',
+              sole: '~20–53.5% depending on total personal income (BC combined marginal rates).',
+              hpc:  '~11% on income retained in the corporation (BC small business deduction rate).',
+            },
+            {
+              feature: 'Tax Deferral',
+              sole: 'None — all income taxed in the year earned at personal rates.',
+              hpc:  'Significant — income left in the corp is taxed at ~11%; personal tax only when you withdraw it.',
+            },
+            {
+              feature: 'How You Get Paid',
+              sole: 'Owner draws — all profit flows through to personal income automatically.',
+              hpc:  'Salary, dividends, or a mix — you choose timing and amount each year.',
+            },
+            {
+              feature: 'CPP Contributions',
+              sole: 'Mandatory — both employee and employer portions (self-employed rate ~11.9% on net earnings up to ceiling).',
+              hpc:  'Flexible — salary triggers CPP; dividends do not. Some choose minimal salary to reduce CPP costs (at the cost of future CPP benefits).',
+            },
+            {
+              feature: 'GST/HST',
+              sole: 'Both exempt for clinical RMT services. Register if providing non-exempt services over $30k/yr.',
+              hpc:  'Both exempt for clinical RMT services. Register if providing non-exempt services over $30k/yr.',
+            },
+          ].map(({ feature, sole, hpc }) => (
+            <div key={feature} className="biz-compare-row">
+              <div className="biz-compare-feature">{feature}</div>
+              <div className="biz-compare-cols">
+                <div className="biz-compare-cell biz-compare-cell-sole">
+                  <span className="biz-compare-cell-label">Sole Prop</span>
+                  {sole}
+                </div>
+                <div className="biz-compare-cell biz-compare-cell-hpc">
+                  <span className="biz-compare-cell-label">HPC</span>
+                  {hpc}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
