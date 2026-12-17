@@ -694,18 +694,24 @@ tr:hover td { background: var(--gray-50); }
 @media (max-width: 640px) {
   .app-header { padding: 0 14px; }
   .app-header-calc .site-nav-dark { display: none; }
-  .header-inner { flex-wrap: wrap; gap: 8px; padding: 10px 0; height: auto; }
+  .header-inner { gap: 8px; padding: 10px 0; height: auto; }
   .header-title-block h1 { font-size: 13px; }
   .header-actions { gap: 6px; }
   .hide-mobile { display: none !important; }
   .show-mobile { display: flex !important; }
 
+  /* PageShell pages: nav row scrolls horizontally instead of overflowing */
+  .app-header:not(.app-header-calc) .site-nav-dark {
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .app-header:not(.app-header-calc) .site-nav-dark::-webkit-scrollbar { display: none; }
+  .site-nav-dark .site-nav-link { white-space: nowrap; }
 
   .app-body { padding: 10px 12px 32px; gap: 10px; }
 
   .sidebar {
     display: none;
-    position: fixed; inset: 58px 0 0 0; z-index: 50;
+    position: fixed; inset: 52px 0 0 0; z-index: 50;
     overflow-y: auto; width: 100%;
     background: var(--bg); padding: 12px;
   }
@@ -720,6 +726,8 @@ tr:hover td { background: var(--gray-50); }
     border: 1px solid var(--border); border-radius: var(--radius-lg);
     margin-top: 10px;
   }
+  .mobile-period-toggle { align-self: stretch; justify-content: center; }
+  .mobile-period-toggle .toggle-btn { flex: 1; }
   .mobile-sidebar-footer .email-cta-btn,
   .mobile-sidebar-footer .wizard-relaunch-btn,
   .mobile-sidebar-footer .reset-btn {

@@ -92,7 +92,7 @@ export default function App() {
             <p className="header-sub">RMT Compensation Calculator</p>
           </div>
           <div className="header-actions">
-            <div className="toggle-group">
+            <div className="toggle-group hide-mobile">
               <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
               <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
             </div>
@@ -122,6 +122,10 @@ export default function App() {
             onPhaseChange={setCareerPhase}
           />
           <div className="mobile-sidebar-footer show-mobile">
+            <div className="toggle-group mobile-period-toggle">
+              <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
+              <button className={`toggle-btn ${annual ? 'active' : ''}`} onClick={() => setAnnual(true)}>Annual</button>
+            </div>
             <button className="email-cta-btn" onClick={() => { setShowEmail(true); setMobileSidebar(false) }}>Email my results</button>
             <button className="wizard-relaunch-btn" onClick={() => { setShowWizard(true); setMobileSidebar(false) }}>Setup Wizard</button>
             <button className="reset-btn" onClick={reset}>Reset</button>
