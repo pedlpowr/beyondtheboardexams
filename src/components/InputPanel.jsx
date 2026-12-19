@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const PHASE_THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -52,16 +52,16 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         <h3>Treatment & Billing</h3>
 
         <Field
-          label="Treatment Fee (incl. GST)"
+          label="Treatment Fee"
           prefix="$"
-          hint="What you charge per 60-min session, taxes included. Default: $130 base + $6.50 GST."
+          tooltip="The full amount you charge per session, taxes included. For a standard 60-min massage, most BC RMTs charge $120–$160. The GST/HST portion is collected from clients and remitted to the government — it's not income you keep."
         >
           <NumericInput type="number" step="0.50" min="50" max="300"
             value={params.treatmentFeeGross} onChange={set('treatmentFeeGross')} />
         </Field>
 
         <div className="field">
-          <label>Province / Territory</label>
+          <label>Province / Territory <FieldTooltip text="Selects the sales tax rate for your location. Most provinces use 5% GST; Ontario and Atlantic provinces use HST (13–15%). Tax is collected from clients and remitted to the government — it doesn't affect your take-home." /></label>
           <div className="field-input">
             <select value={province} onChange={handleProvince}>
               {PROVINCES.map((p) => (
@@ -79,7 +79,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         </div>
 
         <Field label="Weeks per Month"
-          hint="Average working weeks/month. 52 ÷ 12 = 4.33, the standard accounting convention.">
+          tooltip="How many weeks you work in an average month. 4.33 (52 ÷ 12) is the standard and accounts for months with extra weeks. Only lower it if you take regular unpaid time off.">
           <NumericInput type="number" step="0.01" min="1" max="6"
             value={parseFloat(params.weeksPerMonth.toFixed(4))} onChange={set('weeksPerMonth')} />
         </Field>
@@ -88,8 +88,8 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       <section>
         <h3>Revenue Split</h3>
 
-        <Field label="Therapist Share" suffix="%"
-          hint="Your cut of each treatment's gross revenue. The clinic keeps the remainder as their fee, which covers overhead included under the split model.">
+        <Field label="Your Cut" suffix="%"
+          tooltip="Under a revenue split, the clinic keeps a percentage of each treatment to cover overhead — table, linens, booking software, reception, laundry. You keep the rest. At 70%, you'd keep $94.50 of a $135 treatment.">
           <NumericInput type="number" step="1" min="50" max="95"
             parse={(s) => parseInt(s, 10)}
             value={Math.round(params.splitRatio * 100)}
@@ -106,6 +106,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
             <input type="checkbox" checked={params.capEnabled !== false}
               onChange={toggle('capEnabled')} className="cap-checkbox" />
             Monthly cap on clinic fee
+            <FieldTooltip text="A ceiling on how much the clinic can collect per month. Once your billings reach the threshold, every additional dollar goes entirely to you — a volume incentive for busier months." />
           </label>
           <p className="field-hint" style={{ marginTop: 6 }}>
             {params.capEnabled !== false
@@ -116,8 +117,9 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
 
         {params.capEnabled !== false && (
           <Field label="Cap Amount" prefix="$"
+            tooltip="The maximum the clinic earns from your billings in a month. Above this threshold you keep 100% of additional revenue."
             hint={capThresholdPts && isFinite(capThresholdPts)
-              ? `Cap triggers at ~${capThresholdPts.toFixed(1)} pts/wk. Above that, all extra revenue goes to you.`
+              ? `Cap triggers at ~${capThresholdPts.toFixed(1)} pts/wk — above that, all extra revenue is yours.`
               : 'Set the maximum monthly clinic fee.'}>
             <NumericInput type="number" step="100" min="0" max="10000"
               value={params.capAmount} onChange={set('capAmount')} />
@@ -129,13 +131,13 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         <h3>Room Rental</h3>
 
         <Field label="Monthly Rent" prefix="$"
-          hint="Fixed fee you pay the clinic regardless of how many patients you see that month.">
+          tooltip="Under room rental you pay the clinic a flat monthly fee for use of the room — whether or not you're busy. You keep 100% of your fees, but rent is due even on slow months.">
           <NumericInput type="number" step="100" min="0" max="10000"
             value={params.roomRent} onChange={set('roomRent')} />
         </Field>
 
-        <Field label="Self-Paid Overhead / mo" prefix="$"
-          hint="Items you'd cover yourself under a room rental — linens, oil, Jane software (~$74), laundry, reception. These are included under the split model.">
+        <Field label="Supplies & Software / mo" prefix="$"
+          tooltip="What you'd pay yourself under a room rental for things the clinic covers under a split: linens, massage oil, Jane booking software (~$74/mo), laundry. Typically $200–$500/mo for a full-time practice.">
           <NumericInput type="number" step="50" min="0" max="5000"
             value={params.selfPaidOverhead} onChange={set('selfPaidOverhead')} />
         </Field>
@@ -144,10 +146,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       <section>
         <h3>Caseload</h3>
         <div className="field">
-          <label>Patients / Week</label>
-          <p className="field-hint" style={{ marginTop: 2, marginBottom: 8 }}>
-            Your weekly patient target. Highlighted in every table and chart.
-          </p>
+          <label>Patients / Week <FieldTooltip text="The number of treatment sessions you do each week. Full-time RMTs typically see 20–25 patients/week; part-time is 10–15. Use the slider to set your target — your row is highlighted in every chart and table." /></label>
           <input type="range" min="1" max="35" step="1"
             value={params.patientsPerWeek}
             onChange={(e) => set('patientsPerWeek')(parseInt(e.target.value, 10))} className="slider" />
@@ -156,7 +155,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       </section>
 
       <section>
-        <h3>Career Phase</h3>
+        <h3>Career Phase <FieldTooltip text="Colour-codes your caseload as sustainable, approaching the upper limit, or above the recommended range. Research links high caseloads early in a career to greater injury risk — this helps you assess your own load." /></h3>
         <div className="phase-selector">
           {[['early','0–5 yrs'],['mid','5–15 yrs'],['late','15+ yrs']].map(([key, label]) => (
             <button
@@ -178,10 +177,13 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
   )
 }
 
-function Field({ label, prefix, suffix, hint, children }) {
+function Field({ label, prefix, suffix, hint, tooltip, children }) {
   return (
     <div className="field">
-      <label>{label}</label>
+      <label>
+        {label}
+        {tooltip && <FieldTooltip text={tooltip} />}
+      </label>
       <div className="field-input">
         {prefix && <span className="affix">{prefix}</span>}
         {children}
@@ -189,6 +191,32 @@ function Field({ label, prefix, suffix, hint, children }) {
       </div>
       {hint && <p className="field-hint">{hint}</p>}
     </div>
+  )
+}
+
+function FieldTooltip({ text }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    function close(e) { if (!ref.current?.contains(e.target)) setOpen(false) }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [open])
+
+  return (
+    <span className="ftip-wrap" ref={ref}>
+      <button
+        type="button"
+        className="ftip-btn"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onClick={() => setOpen(v => !v)}
+        aria-label="More info"
+      >?</button>
+      {open && <div className="ftip-pop" role="tooltip">{text}</div>}
+    </span>
   )
 }
 

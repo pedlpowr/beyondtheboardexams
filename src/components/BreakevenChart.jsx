@@ -5,10 +5,11 @@ import {
 import { buildChartData, calcBreakevenCaseload, fmt } from '../utils/calculations'
 
 const COLORS = {
-  capped:   '#0d9488',
-  uncapped: '#3b82f6',
-  rent:     '#fb7185',
-  current:  '#6366f1',
+  capped:      '#0d9488',
+  uncapped:    '#3b82f6',
+  uncappedDim: '#64748b',
+  rent:        '#fb7185',
+  current:     '#6366f1',
 }
 
 function CurrentDot({ cx, cy, payload, currentPts }) {
@@ -63,18 +64,21 @@ export default function BreakevenChart({ params }) {
   const capEnabled = params.capEnabled !== false
   const cur        = params.patientsPerWeek
 
+  const curData = data.find(d => d.patients === cur)
+  const curNet  = curData ? (capEnabled ? curData.netCapped : curData.netUncapped) : null
+
   const beNote = breakeven === null
-    ? { type: 'warning', text: 'Rent + overhead ≥ cap — split is always better across all caseloads.' }
+    ? { type: 'warning', text: 'With these costs, the revenue split always pays more than room rental.' }
     : breakeven > 35
-    ? { type: 'warning', text: `Room rental ($${(params.roomRent + params.selfPaidOverhead).toLocaleString()}/mo total) doesn't overtake the split within the 8–35 pt/wk range.` }
-    : { type: 'good',    text: `Room rental pulls ahead at ${breakeven.toFixed(1)} patients/week.` }
+    ? { type: 'warning', text: `Room rental ($${(params.roomRent + params.selfPaidOverhead).toLocaleString()}/mo total) doesn't become the better deal within the 8–35 pt/wk range shown.` }
+    : { type: 'good',    text: `Room rental pays more above ~${breakeven.toFixed(1)} pts/week. Below that, the revenue split puts more in your pocket.` }
 
   const showBreakeven = breakeven !== null && breakeven > 8 && breakeven <= 35
   const beX           = showBreakeven ? Math.round(breakeven) : null
 
   return (
     <div className="chart-wrap">
-      <h2>Therapist Net by Caseload</h2>
+      <h2>Your Monthly Take-Home</h2>
       <p className={`breakeven-note ${beNote.type === 'warning' ? 'warning' : ''}`}>{beNote.text}</p>
 
       {/* Custom legend — lines + zones, no overlap */}
@@ -83,18 +87,18 @@ export default function BreakevenChart({ params }) {
           {capEnabled && (
             <span className="legend-item">
               <LineSwatch color={COLORS.capped} />
-              Capped Split
+              Revenue Split
             </span>
           )}
           <span className="legend-item">
-            <LineSwatch color={capEnabled ? COLORS.uncapped : COLORS.capped} dashed={capEnabled} />
+            <LineSwatch color={capEnabled ? COLORS.uncappedDim : COLORS.capped} dashed={capEnabled} />
             {capEnabled
-              ? 'Uncapped Split'
-              : `Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
+              ? 'Split, no cap'
+              : `Revenue Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
           </span>
           <span className="legend-item">
             <LineSwatch color={COLORS.rent} />
-            Rent (${params.roomRent.toLocaleString()}/mo)
+            Room Rental
           </span>
           <span className="legend-item">
             <svg width="14" height="14" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
@@ -107,19 +111,19 @@ export default function BreakevenChart({ params }) {
           {showBreakeven ? (
             <>
               <span className="legend-item">
-                <span className="legend-zone-swatch zone-teal" />Split wins
+                <span className="legend-zone-swatch zone-teal" />Split pays more
               </span>
               <span className="legend-item">
-                <span className="legend-zone-swatch zone-orange" />Rental wins
+                <span className="legend-zone-swatch zone-orange" />Rental pays more
               </span>
             </>
           ) : breakeven === null ? (
             <span className="legend-item">
-              <span className="legend-zone-swatch zone-teal" />Split always wins
+              <span className="legend-zone-swatch zone-teal" />Split always pays more
             </span>
           ) : (
             <span className="legend-item">
-              <span className="legend-zone-swatch zone-orange" />Rental always wins
+              <span className="legend-zone-swatch zone-orange" />Rental always pays more
             </span>
           )}
         </div>
@@ -161,7 +165,7 @@ export default function BreakevenChart({ params }) {
             stroke="#6366f1"
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            label={{ value: `${cur} pts`, fill: '#6366f1', fontSize: 10, position: 'top' }}
+            label={{ value: curNet != null ? `${cur} pts/wk · ${fmt(curNet, 0)}/mo` : `${cur} pts/wk`, fill: '#6366f1', fontSize: 10, position: 'top' }}
           />
           {showBreakeven && (
             <ReferenceLine
@@ -174,7 +178,7 @@ export default function BreakevenChart({ params }) {
 
           {capEnabled && (
             <Line
-              type="monotone" dataKey="netCapped" name="Capped Split"
+              type="monotone" dataKey="netCapped" name="Revenue Split"
               stroke={COLORS.capped} strokeWidth={2.5}
               dot={(props) => <CurrentDot {...props} currentPts={cur} />}
               activeDot={{ r: 5 }}
@@ -182,8 +186,8 @@ export default function BreakevenChart({ params }) {
           )}
           <Line
             type="monotone" dataKey="netUncapped"
-            name={capEnabled ? 'Uncapped Split' : `Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
-            stroke={capEnabled ? COLORS.uncapped : COLORS.capped}
+            name={capEnabled ? 'Split, no cap' : `Revenue Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
+            stroke={capEnabled ? COLORS.uncappedDim : COLORS.capped}
             strokeWidth={capEnabled ? 1.5 : 2.5}
             strokeDasharray={capEnabled ? '5 3' : undefined}
             dot={capEnabled ? false : (props) => <CurrentDot {...props} currentPts={cur} />}

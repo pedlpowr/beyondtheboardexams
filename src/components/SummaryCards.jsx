@@ -5,7 +5,7 @@ export default function SummaryCards({ params, annual }) {
   const ann = calcAnnual(result, params)
   const capEnabled = params.capEnabled !== false
 
-  const splitLabel = capEnabled ? 'Net — Capped Split' : 'Net — Split (No Cap)'
+  const splitLabel = capEnabled ? 'Take-Home · Revenue Split' : 'Take-Home · Revenue Split'
   const splitSub = capEnabled
     ? `Clinic fee: ${fmt(annual ? ann.annualClinicFeeCapped : result.cappedClinicFee)}${result.isCapActive ? ' (capped ✓)' : ''}`
     : `Clinic fee: ${fmt(annual ? ann.annualClinicFeeUncapped : result.uncappedClinicFee)} (${Math.round((1 - params.splitRatio) * 100)}% flat)`
@@ -27,16 +27,16 @@ export default function SummaryCards({ params, annual }) {
       />
       {capEnabled && (
         <Card
-          label="Net — Uncapped Split"
+          label="Take-Home · No Cap"
           value={fmt(annual ? ann.annualNetUncapped : result.therapistNetUncapped)}
-          sub={`${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)} flat — no ceiling`}
+          sub={`${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)} flat split, no ceiling`}
           color="blue"
         />
       )}
       <Card
-        label="Net — Room Rental"
+        label="Take-Home · Room Rental"
         value={fmt(annual ? ann.annualNetRent : result.therapistNetRent)}
-        sub={`Rent + overhead: ${fmt(params.roomRent + params.selfPaidOverhead)}/mo`}
+        sub={`After rent + overhead: ${fmt(params.roomRent + params.selfPaidOverhead)}/mo`}
         color="orange"
       />
       {result.isCapActive && (
