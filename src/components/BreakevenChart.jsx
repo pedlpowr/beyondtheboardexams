@@ -46,6 +46,32 @@ function CustomTooltip({ active, payload, label, capEnabled }) {
   )
 }
 
+function CurrentCallout({ viewBox, splitNet, rentNet, cur }) {
+  if (!viewBox || splitNet == null || rentNet == null) return null
+  const { x } = viewBox
+  const splitBetter = splitNet >= rentNet
+  const diff = Math.abs(splitNet - rentNet)
+  const flip = cur > 22
+  const bx = flip ? x - 112 : x + 10
+  const tx = bx + 51
+
+  return (
+    <g>
+      <rect x={bx} y={4} width={102} height={56} rx={5}
+        fill="#1e293b" stroke="#475569" strokeWidth={1} />
+      <text x={tx} y={21} fill={COLORS.capped} fontSize={10} fontWeight={600} textAnchor="middle">
+        Split  {fmt(splitNet, 0)}
+      </text>
+      <text x={tx} y={35} fill={COLORS.rent} fontSize={10} fontWeight={600} textAnchor="middle">
+        Rental  {fmt(rentNet, 0)}
+      </text>
+      <text x={tx} y={50} fill={splitBetter ? COLORS.capped : COLORS.rent} fontSize={9} textAnchor="middle">
+        {splitBetter ? 'split' : 'rental'} +{fmt(diff, 0)}/mo
+      </text>
+    </g>
+  )
+}
+
 function LineSwatch({ color, dashed }) {
   return (
     <svg width="22" height="10" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
@@ -66,6 +92,7 @@ export default function BreakevenChart({ params }) {
 
   const curData = data.find(d => d.patients === cur)
   const curNet  = curData ? (capEnabled ? curData.netCapped : curData.netUncapped) : null
+  const curRent = curData?.netRent ?? null
 
   const beNote = breakeven === null
     ? { type: 'warning', text: 'With these costs, the revenue split always pays more than room rental.' }
@@ -84,17 +111,9 @@ export default function BreakevenChart({ params }) {
       {/* Custom legend — lines + zones, no overlap */}
       <div className="chart-custom-legend">
         <div className="chart-legend-lines">
-          {capEnabled && (
-            <span className="legend-item">
-              <LineSwatch color={COLORS.capped} />
-              Revenue Split
-            </span>
-          )}
           <span className="legend-item">
-            <LineSwatch color={capEnabled ? COLORS.uncappedDim : COLORS.capped} dashed={capEnabled} />
-            {capEnabled
-              ? 'Split, no cap'
-              : `Revenue Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
+            <LineSwatch color={COLORS.capped} />
+            Revenue Split
           </span>
           <span className="legend-item">
             <LineSwatch color={COLORS.rent} />
@@ -130,7 +149,7 @@ export default function BreakevenChart({ params }) {
       </div>
 
       <ResponsiveContainer width="100%" height={300}>
-        <LineChart data={data} margin={{ top: 24, right: 16, left: 4, bottom: 24 }}>
+        <LineChart data={data} margin={{ top: 70, right: 16, left: 4, bottom: 24 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#3c5070" />
 
           {showBreakeven ? (
@@ -165,7 +184,7 @@ export default function BreakevenChart({ params }) {
             stroke="#6366f1"
             strokeWidth={1.5}
             strokeDasharray="4 4"
-            label={{ value: curNet != null ? `${cur} pts/wk · ${fmt(curNet, 0)}/mo` : `${cur} pts/wk`, fill: '#6366f1', fontSize: 10, position: 'top' }}
+            label={<CurrentCallout splitNet={curNet} rentNet={curRent} cur={cur} />}
           />
           {showBreakeven && (
             <ReferenceLine
@@ -176,22 +195,13 @@ export default function BreakevenChart({ params }) {
             />
           )}
 
-          {capEnabled && (
-            <Line
-              type="monotone" dataKey="netCapped" name="Revenue Split"
-              stroke={COLORS.capped} strokeWidth={2.5}
-              dot={(props) => <CurrentDot {...props} currentPts={cur} />}
-              activeDot={{ r: 5 }}
-            />
-          )}
           <Line
-            type="monotone" dataKey="netUncapped"
-            name={capEnabled ? 'Split, no cap' : `Revenue Split (${Math.round(params.splitRatio * 100)}/${Math.round((1 - params.splitRatio) * 100)})`}
-            stroke={capEnabled ? COLORS.uncappedDim : COLORS.capped}
-            strokeWidth={capEnabled ? 1.5 : 2.5}
-            strokeDasharray={capEnabled ? '5 3' : undefined}
-            dot={capEnabled ? false : (props) => <CurrentDot {...props} currentPts={cur} />}
-            activeDot={{ r: 4 }}
+            type="monotone"
+            dataKey={capEnabled ? 'netCapped' : 'netUncapped'}
+            name="Revenue Split"
+            stroke={COLORS.capped} strokeWidth={2.5}
+            dot={(props) => <CurrentDot {...props} currentPts={cur} />}
+            activeDot={{ r: 5 }}
           />
           <Line
             type="monotone" dataKey="netRent"
