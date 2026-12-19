@@ -12,6 +12,7 @@ import EmailCapture from './components/EmailCapture'
 const DEFAULTS = {
   treatmentFeeGross: 135,
   gstRate: 5,
+  gstEnabled: true,
   patientsPerWeek: 20,
   weeksPerMonth: 4.33,
   splitRatio: 0.70,
@@ -39,6 +40,7 @@ function paramsFromUrl() {
     roomRent:          parseFloat(sp.get('rent'))   || DEFAULTS.roomRent,
     selfPaidOverhead:  parseFloat(sp.get('overhead'))|| DEFAULTS.selfPaidOverhead,
     gstRate:           parseFloat(sp.get('gst'))    || DEFAULTS.gstRate,
+    gstEnabled:        sp.get('gston') !== '0',
     weeksPerMonth:     parseFloat(sp.get('wpm'))    || DEFAULTS.weeksPerMonth,
   }
 }

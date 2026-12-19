@@ -55,29 +55,52 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         <Field
           label="Treatment Fee"
           prefix="$"
-          tooltip="The full amount you charge per session, taxes included. For a standard 60-min massage, most BC RMTs charge $120–$160. The GST/HST portion is collected from clients and remitted to the government — it's not income you keep."
+          tooltip={params.gstEnabled !== false
+            ? "The full amount you charge per session, taxes included. E.g. $136.50 = $130 base + 5% GST. The tax portion is collected from clients and remitted to the government — it's not income you keep."
+            : "The amount you charge per session. Since you're not collecting GST/HST, this is your full revenue per treatment."}
         >
           <NumericInput type="number" step="0.50" min="50" max="300"
             value={params.treatmentFeeGross} onChange={set('treatmentFeeGross')} />
         </Field>
 
-        <div className="field">
-          <label>Province / Territory <FieldTooltip text="Selects the sales tax rate for your location. Most provinces use 5% GST; Ontario and Atlantic provinces use HST (13–15%). Tax is collected from clients and remitted to the government — it doesn't affect your take-home." /></label>
-          <div className="field-input">
-            <select value={province} onChange={handleProvince}>
-              {PROVINCES.map((p) => (
-                <option key={p.code} value={p.code}>
-                  {p.name} — {p.rate}% {p.rate === 5 ? 'GST' : 'HST'}
-                </option>
-              ))}
-            </select>
-          </div>
-          <p className="field-hint">
-            {currentProvince.rate === 5
-              ? `${currentProvince.name}: 5% GST applies to treatment fees.`
-              : `${currentProvince.name}: ${currentProvince.rate}% HST applies to treatment fees.`}
-          </p>
+        <div className="cap-row">
+          <label className="cap-toggle-label">
+            <input type="checkbox" checked={params.gstEnabled !== false}
+              onChange={toggle('gstEnabled')} className="cap-checkbox" />
+            I collect GST / HST
+            <FieldTooltip text="In Canada, you must register for GST/HST and charge it once you exceed $30,000 in annual revenue. If you're under that threshold and not yet registered, uncheck this — your fee is your full revenue with no tax to remit." />
+          </label>
+          {params.gstEnabled !== false && (
+            <p className="field-hint" style={{ marginTop: 6 }}>
+              Registered for GST/HST — select your province for the applicable rate.
+            </p>
+          )}
+          {params.gstEnabled === false && (
+            <p className="field-hint" style={{ marginTop: 6 }}>
+              Not GST/HST registered — your full fee is your revenue, no remittance required.
+            </p>
+          )}
         </div>
+
+        {params.gstEnabled !== false && (
+          <div className="field">
+            <label>Province / Territory <FieldTooltip text="Selects the sales tax rate for your location. Most provinces use 5% GST; Ontario and Atlantic provinces use HST (13–15%). Tax is collected from clients and remitted to the government — it doesn't affect your take-home." /></label>
+            <div className="field-input">
+              <select value={province} onChange={handleProvince}>
+                {PROVINCES.map((p) => (
+                  <option key={p.code} value={p.code}>
+                    {p.name} — {p.rate}% {p.rate === 5 ? 'GST' : 'HST'}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p className="field-hint">
+              {currentProvince.rate === 5
+                ? `${currentProvince.name}: 5% GST applies to treatment fees.`
+                : `${currentProvince.name}: ${currentProvince.rate}% HST applies to treatment fees.`}
+            </p>
+          </div>
+        )}
 
         <Field label="Weeks per Month"
           tooltip="How many weeks you work in an average month. 4.33 (52 ÷ 12) is the standard and accounts for months with extra weeks. Only lower it if you take regular unpaid time off.">

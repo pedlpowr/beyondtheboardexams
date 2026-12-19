@@ -44,6 +44,7 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   const {
     treatmentFeeGross = 136.50,
     gstRate           = 5,
+    gstEnabled        = true,
     splitRatio        = 0.70,
     capAmount         = 2500,
     weeksPerMonth     = 4.33,
@@ -51,7 +52,8 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   } = params
 
   const clinicRatio       = 1 - splitRatio
-  const preGstFee         = treatmentFeeGross / (1 + gstRate / 100)
+  const effectiveGstRate  = gstEnabled ? gstRate : 0
+  const preGstFee         = treatmentFeeGross / (1 + effectiveGstRate / 100)
   const capThresholdGross = capAmount / clinicRatio
   const capThresholdTx    = capThresholdGross / treatmentFeeGross
   const capThresholdWkly  = capThresholdTx / weeksPerMonth
@@ -123,7 +125,12 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
             <tbody>
               <tr>
                 <td>Treatment Fee</td>
-                <td>{fmt(treatmentFeeGross)} per 60-min session (incl. {gstRate}% GST · pre-GST base {fmt(preGstFee)})</td>
+                <td>
+                  {fmt(treatmentFeeGross)} per 60-min session
+                  {gstEnabled
+                    ? ` (incl. ${gstRate}% ${gstRate === 5 ? 'GST' : 'HST'} · pre-tax base ${fmt(preGstFee)})`
+                    : ' (GST/HST not collected — full fee is revenue)'}
+                </td>
               </tr>
               <tr>
                 <td>Revenue Split</td>
