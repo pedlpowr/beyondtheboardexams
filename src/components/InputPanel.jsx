@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 const PHASE_THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -196,26 +197,47 @@ function Field({ label, prefix, suffix, hint, tooltip, children }) {
 
 function FieldTooltip({ text }) {
   const [open, setOpen] = useState(false)
-  const ref = useRef(null)
+  const [pos, setPos]   = useState({ top: 0, left: 0 })
+  const btnRef = useRef(null)
 
   useEffect(() => {
     if (!open) return
-    function close(e) { if (!ref.current?.contains(e.target)) setOpen(false) }
+    function close(e)  { if (!btnRef.current?.contains(e.target)) setOpen(false) }
+    function dismiss() { setOpen(false) }
     document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
+    window.addEventListener('scroll', dismiss, true)
+    window.addEventListener('resize', dismiss)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      window.removeEventListener('scroll', dismiss, true)
+      window.removeEventListener('resize', dismiss)
+    }
   }, [open])
 
+  function show() {
+    if (btnRef.current) {
+      const r    = btnRef.current.getBoundingClientRect()
+      const left = Math.min(r.left, window.innerWidth - 246)
+      setPos({ top: r.bottom + 6, left: Math.max(8, left) })
+    }
+    setOpen(true)
+  }
+
   return (
-    <span className="ftip-wrap" ref={ref}>
+    <span className="ftip-wrap">
       <button
         type="button"
         className="ftip-btn"
-        onMouseEnter={() => setOpen(true)}
+        ref={btnRef}
+        onMouseEnter={show}
         onMouseLeave={() => setOpen(false)}
-        onClick={() => setOpen(v => !v)}
+        onClick={() => open ? setOpen(false) : show()}
         aria-label="More info"
       >?</button>
-      {open && <div className="ftip-pop" role="tooltip">{text}</div>}
+      {open && createPortal(
+        <div className="ftip-pop" style={{ top: pos.top, left: pos.left }}>{text}</div>,
+        document.body
+      )}
     </span>
   )
 }
