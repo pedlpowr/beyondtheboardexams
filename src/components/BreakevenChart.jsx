@@ -191,7 +191,7 @@ export default function BreakevenChart({ params }) {
               x={beX}
               stroke="#94a3b8"
               strokeDasharray="4 4"
-              label={{ value: 'BE', fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }}
+              label={{ value: `↑ models tie at ${beX} pts/wk`, fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }}
             />
           )}
 
