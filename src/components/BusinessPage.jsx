@@ -1,4 +1,5 @@
 import PageShell from './PageShell'
+import NewsletterStrip from './NewsletterStrip'
 
 export default function BusinessPage() {
   return (
@@ -227,6 +228,8 @@ export default function BusinessPage() {
           Consult a BC-based accountant and lawyer before making any business structure decisions.
         </p>
       </div>
+
+      <NewsletterStrip source="business-guide" />
 
       <footer className="report-footer">
         <p>Beyond the Board Exams &nbsp;&middot;&nbsp; BC Practice Reference</p>

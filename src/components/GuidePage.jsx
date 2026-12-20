@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import PageShell from './PageShell'
+import NewsletterStrip from './NewsletterStrip'
 
 const THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -207,6 +208,8 @@ export default function GuidePage({ initialPhase = 'early', initialPpw = 20 }) {
         evidence-based sessions-per-week limit exists in the literature — the figures here represent
         common practitioner experience and are intended as starting points for reflection, not clinical targets.
       </div>
+
+      <NewsletterStrip source="career-guide" />
 
       <footer className="report-footer">
         <p>Beyond the Board Exams &nbsp;&middot;&nbsp; RMT Career Resources</p>

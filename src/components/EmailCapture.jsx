@@ -20,8 +20,9 @@ function buildReportUrl(params, firstName) {
 export default function EmailCapture({ params, careerPhase, onDismiss }) {
   const [firstName, setFirstName] = useState(() => localStorage.getItem('rmt_name') ?? '')
   const [email, setEmail]         = useState(() => localStorage.getItem('rmt_email') ?? '')
-  const [status, setStatus]       = useState('idle') // idle | loading | success | error
-  const [error, setError]         = useState('')
+  const [status, setStatus]           = useState('idle') // idle | loading | success | error
+  const [error, setError]             = useState('')
+  const [marketingConsent, setConsent] = useState(false)
 
   const result    = calcMonthly(params)
   const splitWins = result.therapistNetCapped >= result.therapistNetRent
@@ -35,7 +36,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
     setStatus('loading')
     setError('')
     try {
-      await subscribeToKlaviyo(email, params, careerPhase, firstName)
+      await subscribeToKlaviyo(email, params, careerPhase, firstName, marketingConsent)
       localStorage.setItem('rmt_email', email)
       if (firstName) localStorage.setItem('rmt_name', firstName)
       setStatus('success')
@@ -109,6 +110,17 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
             onChange={(e) => setEmail(e.target.value)}
             className="ec-input"
           />
+          <label className="ec-consent-row">
+            <input
+              type="checkbox"
+              checked={marketingConsent}
+              onChange={e => setConsent(e.target.checked)}
+              className="ec-consent-check"
+            />
+            <span className="ec-consent-label">
+              Also send me guides, templates, and updates for BC new-grad RMTs. Unsubscribe any time.
+            </span>
+          </label>
           <button
             type="submit"
             className="ec-primary-btn"

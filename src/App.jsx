@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import InputPanel from './components/InputPanel'
 import SiteNav from './components/SiteNav'
+import LogoMark from './components/LogoMark'
 import SummaryCards from './components/SummaryCards'
 import ComparisonTable from './components/ComparisonTable'
 import BreakevenChart from './components/BreakevenChart'
@@ -89,10 +90,15 @@ export default function App() {
 
       <header className="app-header app-header-calc">
         <div className="header-inner">
-          <div className="header-title-block">
-            <h1>Beyond the Board Exams</h1>
-            <p className="header-sub">RMT Compensation Calculator</p>
-          </div>
+          <a href="/" className="header-brand">
+            <div className="header-logo-box">
+              <LogoMark size={28} />
+            </div>
+            <div className="header-title-block">
+              <h1>Beyond the Board Exams</h1>
+              <p className="header-sub">RMT Compensation Calculator</p>
+            </div>
+          </a>
           <div className="header-actions">
             <div className="toggle-group hide-mobile">
               <button className={`toggle-btn ${!annual ? 'active' : ''}`} onClick={() => setAnnual(false)}>Monthly</button>
@@ -111,7 +117,7 @@ export default function App() {
             </div>
           </div>
         </div>
-        <SiteNav current={null} dark />
+        <SiteNav current="calculator" dark />
       </header>
 
       <div className="app-body">
@@ -139,8 +145,8 @@ export default function App() {
         )}
 
         <main className="main-content">
-          <SummaryCards params={params} annual={annual} />
           <InsightStrip params={params} annual={annual} />
+          <SummaryCards params={params} annual={annual} />
 
           <nav className="tabs">
             {TABS.map((t) => (

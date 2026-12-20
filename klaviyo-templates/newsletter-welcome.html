@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Beyond the Board Exams</title>
+</head>
+<body style="margin:0;padding:0;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0f172a;">
+    <tr>
+      <td align="center" style="padding:40px 20px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;">
+
+          <!-- Wordmark -->
+          <tr>
+            <td style="padding-bottom:28px;">
+              <span style="font-size:14px;font-weight:700;color:#2dd4bf;letter-spacing:-0.01em;">Beyond the Board Exams</span>
+            </td>
+          </tr>
+
+          <!-- Main card -->
+          <tr>
+            <td style="background:#162033;border-radius:16px;border:1px solid rgba(148,163,184,0.15);padding:40px 40px 36px;">
+
+              <p style="margin:0 0 18px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#14b8a6;">You're in</p>
+
+              <h1 style="margin:0 0 20px;font-size:26px;font-weight:800;color:#f8fafc;letter-spacing:-0.03em;line-height:1.25;">
+                Welcome to the missing manual.
+              </h1>
+
+              {% if event.first_name %}<p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#94a3b8;">Hi {{ event.first_name }},</p>{% endif %}
+
+              <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#94a3b8;">
+                You've joined a growing list of BC RMTs looking for the practical side of practice — the stuff massage therapy school skipped over.
+              </p>
+              <p style="margin:0 0 32px;font-size:15px;line-height:1.7;color:#94a3b8;">
+                Expect guides on clinic contracts, compensation structures, career longevity, and business decisions — written specifically for new-grad RMTs in British Columbia.
+              </p>
+
+              <!-- CTA button -->
+              <table cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="border-radius:8px;background:#14b8a6;">
+                    <a href="https://beyondtheboardexams.ca" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:600;color:#0f172a;text-decoration:none;letter-spacing:-0.01em;">
+                      Explore the guides →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- What's coming -->
+          <tr>
+            <td style="padding:36px 0 0;">
+              <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#475569;">What's coming</p>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+                <tr>
+                  <td style="padding:16px 0;border-top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#e2e8f0;">Clinic contracts &amp; splits</p>
+                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">How to read a contract, what to negotiate, and when to walk away.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 0;border-top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#e2e8f0;">Sole prop vs. corporation</p>
+                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">When a Health Profession Corporation actually makes sense for a BC RMT.</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 0;border-top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:#e2e8f0;">Caseload &amp; career longevity</p>
+                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">The session volumes that keep most therapists out of trouble — by career phase.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding-top:36px;border-top:1px solid rgba(148,163,184,0.08);">
+              <p style="margin:0 0 6px;font-size:12px;color:#334155;line-height:1.6;">
+                Beyond the Board Exams &nbsp;·&nbsp; The Missing Manual for BC New-Grad RMTs
+              </p>
+              <p style="margin:0;font-size:12px;color:#334155;line-height:1.6;">
+                <a href="{{ unsubscribe_url }}" style="color:#475569;text-decoration:underline;">Unsubscribe</a>
+                &nbsp;·&nbsp; You're receiving this because you signed up at beyondtheboardexams.ca
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

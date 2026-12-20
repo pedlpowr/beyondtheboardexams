@@ -50,7 +50,7 @@ const PHASE_ADVICE = {
   ],
 }
 
-const SOURCES_NOTE = `Research basis: physiotherapy and massage-specific occupational health literature,
+const SOURCES_NOTE = `Research basis: physiotherapy and massage therapy-specific occupational health literature,
 including studies from Taiwan and Ontario examining injury prevalence, risk factors (age, years of experience,
 daily client contact, pinch grip), and self-reported coping strategies. Where findings are from practitioner
 surveys rather than controlled studies, that is noted. The 20–25 session guideline is practitioner experience,

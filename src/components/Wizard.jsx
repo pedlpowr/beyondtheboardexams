@@ -110,7 +110,7 @@ function buildSteps(answers) {
     {
       key: 'fee',
       question: 'What do you charge per session?',
-      sub: 'Your rate for a 60-minute massage. Not sure yet? Pick the closest — you can change it after.',
+      sub: 'Your rate for a 60-minute massage therapy session. Not sure yet? Pick the closest — you can change it after.',
       allowCustom: true,
       prefix: '$',
       placeholder: 'e.g. 135',
@@ -124,12 +124,12 @@ function buildSteps(answers) {
 
     {
       key: 'gstCollected',
-      question: 'Do you collect GST or HST from clients?',
-      sub: 'In Canada you only need to register for sales tax once you earn over $30,000/year. Many new grads don\'t collect it yet — that\'s completely fine.',
+      question: 'Do you collect GST from clients?',
+      sub: 'In BC you only need to register for GST once you earn over $30,000/year. Many new grads don\'t collect it yet — that\'s completely fine.',
       options: [
-        { label: 'Yes, I collect it', value: true,  sub: 'I\'m GST/HST registered' },
+        { label: 'Yes, I collect it', value: true,  sub: 'I\'m GST registered' },
         { label: 'No, not yet',       value: false, sub: 'Under $30k/yr or just starting' },
-        { label: 'Not sure',          value: false, sub: 'We\'ll assume no tax for now' },
+        { label: 'Not sure',          value: false, sub: 'We\'ll assume no GST for now' },
       ],
     },
 

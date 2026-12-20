@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import HomePage from './components/HomePage.jsx'
 import ReportPage from './components/ReportPage.jsx'
 import GuidePage from './components/GuidePage.jsx'
 import BusinessPage from './components/BusinessPage.jsx'
@@ -20,25 +21,31 @@ function Root() {
     return <BusinessPage />
   }
 
-  if (view !== 'report') return <App />
-
-  const params = {
-    treatmentFeeGross: parseFloat(sp.get('fee'))    || 136.50,
-    gstRate:           parseFloat(sp.get('gst'))    || 5,
-    splitRatio:        (parseInt(sp.get('split'))   || 70) / 100,
-    capAmount:         parseFloat(sp.get('capamt')) || 2500,
-    weeksPerMonth:     parseFloat(sp.get('wpm'))    || 4.33,
-    daysPerWeek:       parseInt(sp.get('days'))     || 4,
+  if (view === 'report') {
+    const params = {
+      treatmentFeeGross: parseFloat(sp.get('fee'))    || 136.50,
+      gstRate:           parseFloat(sp.get('gst'))    || 5,
+      splitRatio:        (parseInt(sp.get('split'))   || 70) / 100,
+      capAmount:         parseFloat(sp.get('capamt')) || 2500,
+      weeksPerMonth:     parseFloat(sp.get('wpm'))    || 4.33,
+      daysPerWeek:       parseInt(sp.get('days'))     || 4,
+    }
+    const rentalTiers = [
+      parseFloat(sp.get('rent1')) || 1200,
+      parseFloat(sp.get('rent2')) || 1600,
+      parseFloat(sp.get('rent3')) || 2000,
+      parseFloat(sp.get('rent4')) || 2500,
+    ]
+    return <ReportPage params={params} name={sp.get('name') || ''} rentalTiers={rentalTiers} />
   }
 
-  const rentalTiers = [
-    parseFloat(sp.get('rent1')) || 1200,
-    parseFloat(sp.get('rent2')) || 1600,
-    parseFloat(sp.get('rent3')) || 2000,
-    parseFloat(sp.get('rent4')) || 2500,
-  ]
+  if (view === 'calculator') return <App />
 
-  return <ReportPage params={params} name={sp.get('name') || ''} rentalTiers={rentalTiers} />
+  // Backward-compat: old calculator links use ?fee= without view=calculator
+  if (sp.has('fee')) return <App />
+
+  // Default: home page
+  return <HomePage />
 }
 
 createRoot(document.getElementById('root')).render(

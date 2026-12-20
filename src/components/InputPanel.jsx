@@ -7,43 +7,13 @@ const PHASE_THRESHOLDS = {
   late:  { safe: 16, caution: 20 },
 }
 
-const PROVINCES = [
-  { code: 'AB', name: 'Alberta',                 rate: 5  },
-  { code: 'BC', name: 'British Columbia',        rate: 5  },
-  { code: 'MB', name: 'Manitoba',                rate: 5  },
-  { code: 'NB', name: 'New Brunswick',           rate: 15 },
-  { code: 'NL', name: 'Newfoundland & Labrador', rate: 15 },
-  { code: 'NS', name: 'Nova Scotia',             rate: 15 },
-  { code: 'NT', name: 'Northwest Territories',   rate: 5  },
-  { code: 'NU', name: 'Nunavut',                 rate: 5  },
-  { code: 'ON', name: 'Ontario',                 rate: 13 },
-  { code: 'PE', name: 'Prince Edward Island',    rate: 15 },
-  { code: 'QC', name: 'Quebec',                  rate: 5  },
-  { code: 'SK', name: 'Saskatchewan',            rate: 5  },
-  { code: 'YT', name: 'Yukon',                   rate: 5  },
-]
-
-function findProvince(code) {
-  return PROVINCES.find((p) => p.code === code) ?? PROVINCES.find((p) => p.code === 'BC')
-}
-
 export default function InputPanel({ params, onChange, careerPhase, onPhaseChange }) {
-  const [province, setProvince] = useState('BC')
-
-  function handleProvince(e) {
-    const p = findProvince(e.target.value)
-    setProvince(p.code)
-    onChange({ ...params, gstRate: p.rate })
-  }
-
   const set    = (key) => (v) => onChange({ ...params, [key]: v })
   const toggle = (key) => () => onChange({ ...params, [key]: !params[key] })
 
   const capThresholdPts = params.capEnabled !== false
     ? ((params.capAmount / ((1 - params.splitRatio) * params.treatmentFeeGross)) / params.weeksPerMonth)
     : null
-
-  const currentProvince = findProvince(province)
 
   return (
     <div className="input-panel">
@@ -67,40 +37,15 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           <label className="cap-toggle-label">
             <input type="checkbox" checked={params.gstEnabled !== false}
               onChange={toggle('gstEnabled')} className="cap-checkbox" />
-            I collect GST / HST
-            <FieldTooltip text="In Canada, you must register for GST/HST and charge it once you exceed $30,000 in annual revenue. If you're under that threshold and not yet registered, uncheck this — your fee is your full revenue with no tax to remit." />
+            I collect GST (5%)
+            <FieldTooltip text="In BC you must register for GST and charge it once you exceed $30,000 in annual revenue. If you're under that threshold and not yet registered, uncheck this — your fee is your full revenue with no tax to remit." />
           </label>
-          {params.gstEnabled !== false && (
-            <p className="field-hint" style={{ marginTop: 6 }}>
-              Registered for GST/HST — select your province for the applicable rate.
-            </p>
-          )}
-          {params.gstEnabled === false && (
-            <p className="field-hint" style={{ marginTop: 6 }}>
-              Not GST/HST registered — your full fee is your revenue, no remittance required.
-            </p>
-          )}
+          <p className="field-hint" style={{ marginTop: 6 }}>
+            {params.gstEnabled !== false
+              ? 'GST registered — 5% is collected from clients and remitted to CRA.'
+              : 'Not GST registered — your full fee is your revenue, no remittance required.'}
+          </p>
         </div>
-
-        {params.gstEnabled !== false && (
-          <div className="field">
-            <label>Province / Territory <FieldTooltip text="Selects the sales tax rate for your location. Most provinces use 5% GST; Ontario and Atlantic provinces use HST (13–15%). Tax is collected from clients and remitted to the government — it doesn't affect your take-home." /></label>
-            <div className="field-input">
-              <select value={province} onChange={handleProvince}>
-                {PROVINCES.map((p) => (
-                  <option key={p.code} value={p.code}>
-                    {p.name} — {p.rate}% {p.rate === 5 ? 'GST' : 'HST'}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <p className="field-hint">
-              {currentProvince.rate === 5
-                ? `${currentProvince.name}: 5% GST applies to treatment fees.`
-                : `${currentProvince.name}: ${currentProvince.rate}% HST applies to treatment fees.`}
-            </p>
-          </div>
-        )}
 
         <Field label="Weeks per Month"
           tooltip="How many weeks you work in an average month. 4.33 (52 ÷ 12) is the standard and accounts for months with extra weeks. Only lower it if you take regular unpaid time off.">

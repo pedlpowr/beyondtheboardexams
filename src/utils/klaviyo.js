@@ -7,7 +7,7 @@ function money(n) {
   return n.toLocaleString('en-CA', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
 }
 
-export async function subscribeToKlaviyo(email, params, careerPhase, firstName = '') {
+export async function subscribeToKlaviyo(email, params, careerPhase, firstName = '', marketingConsent = false) {
   const result = calcMonthly(params)
 
   const netSplitCapped  = Math.round(result.therapistNetCapped)
@@ -48,6 +48,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
     first_name:           firstName || '',
     patients_per_week:    params.patientsPerWeek,
     career_phase:         careerPhase,
+    marketing_consent:    marketingConsent,
     better_option:        betterOption,
     worse_option:         worseOption,
     split_monthly:        money(netSplitCapped),
@@ -62,6 +63,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
   }
 
   const profileProps = {
+    marketing_consent:    marketingConsent,
     treatment_fee:        params.treatmentFeeGross,
     patients_per_week:    params.patientsPerWeek,
     career_phase:         careerPhase,
@@ -146,6 +148,61 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
     const text = await eventResponse.text()
     throw new Error(`Klaviyo event error ${eventResponse.status}: ${text}`)
   }
+
+  return true
+}
+
+export async function subscribeNewsletter(email, firstName = '', source = 'newsletter') {
+  const subResponse = await fetch(
+    `https://a.klaviyo.com/client/subscriptions/?company_id=${PUBLIC_KEY}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'revision': '2023-12-15' },
+      body: JSON.stringify({
+        data: {
+          type: 'subscription',
+          attributes: {
+            profile: {
+              data: {
+                type: 'profile',
+                attributes: {
+                  email,
+                  first_name: firstName || undefined,
+                  properties: { newsletter_source: source, marketing_consent: true },
+                },
+              },
+            },
+          },
+          relationships: {
+            list: { data: { type: 'list', id: LIST_ID } },
+          },
+        },
+      }),
+    }
+  )
+
+  if (!subResponse.ok && subResponse.status !== 202) {
+    const text = await subResponse.text()
+    throw new Error(`Klaviyo subscription error ${subResponse.status}: ${text}`)
+  }
+
+  await fetch(
+    `https://a.klaviyo.com/client/events/?company_id=${PUBLIC_KEY}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'revision': '2023-12-15' },
+      body: JSON.stringify({
+        data: {
+          type: 'event',
+          attributes: {
+            metric: { data: { type: 'metric', attributes: { name: 'Newsletter Subscribed' } } },
+            profile: { data: { type: 'profile', attributes: { email } } },
+            properties: { first_name: firstName || '', source },
+          },
+        },
+      }),
+    }
+  )
 
   return true
 }

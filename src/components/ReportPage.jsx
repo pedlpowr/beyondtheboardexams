@@ -1,4 +1,5 @@
 import PageShell from './PageShell'
+import LogoMark from './LogoMark'
 
 const fmt = (n, d = 2) =>
   '$' + n.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -84,6 +85,10 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
 
       {/* ── Header ── */}
       <header className="report-header">
+        <div className="report-brand">
+          <LogoMark size={22} />
+          <span>Beyond the Board Exams</span>
+        </div>
         <div className="report-eyebrow">Compensation &amp; Overhead Analysis</div>
         <h1 className="report-title">RMT Clinic Cost &amp; Revenue Comparison</h1>
         <p className="report-subtitle">
