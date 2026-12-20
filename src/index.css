@@ -369,8 +369,8 @@ body {
 .legend-zone-swatch {
   display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0;
 }
-.zone-teal   { background: rgba(20,184,166,0.2);  border: 1px solid rgba(20,184,166,0.4); }
-.zone-orange { background: rgba(251,113,133,0.15); border: 1px solid rgba(251,113,133,0.38); }
+.zone-blue   { background: rgba(59,130,246,0.18);  border: 1px solid rgba(59,130,246,0.4); }
+.zone-orange { background: rgba(249,115,22,0.18);  border: 1px solid rgba(249,115,22,0.4); }
 
 /* ── Table ───────────────────────────────────────── */
 .table-wrap {

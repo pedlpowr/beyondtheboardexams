@@ -5,16 +5,14 @@ import {
 import { buildChartData, calcBreakevenCaseload, fmt } from '../utils/calculations'
 
 const COLORS = {
-  capped:      '#0d9488',
-  uncapped:    '#3b82f6',
-  uncappedDim: '#64748b',
-  rent:        '#fb7185',
-  current:     '#6366f1',
+  split:   '#3b82f6',   // blue  — accessible, not green
+  rent:    '#f97316',   // orange — accessible, not red/pink
+  current: '#a855f7',   // purple — distinct from both
 }
 
 function CurrentDot({ cx, cy, payload, currentPts }) {
   if (payload?.patients !== currentPts) return null
-  return <circle cx={cx} cy={cy} r={6} fill="white" stroke="#6366f1" strokeWidth={2.5} />
+  return <circle cx={cx} cy={cy} r={6} fill="white" stroke={COLORS.current} strokeWidth={2.5} />
 }
 
 function CustomTooltip({ active, payload, label, capEnabled }) {
@@ -26,8 +24,8 @@ function CustomTooltip({ active, payload, label, capEnabled }) {
   const splitNet = capEnabled ? byKey.netCapped?.value : byKey.netUncapped?.value
   const rentNet  = byKey.netRent?.value
   const diff     = splitNet != null && rentNet != null ? splitNet - rentNet : null
-  const leader   = diff > 0 ? 'Split leads' : diff < 0 ? 'Rental leads' : 'Tied'
-  const leaderColor = diff > 0 ? COLORS.capped : diff < 0 ? COLORS.rent : '#6b7280'
+  const leader   = diff > 0 ? 'Split is better' : diff < 0 ? 'Rental is better' : 'Tied'
+  const leaderColor = diff > 0 ? COLORS.split : diff < 0 ? COLORS.rent : '#6b7280'
 
   return (
     <div className="chart-tooltip">
@@ -59,13 +57,13 @@ function CurrentCallout({ viewBox, splitNet, rentNet, cur }) {
     <g>
       <rect x={bx} y={4} width={102} height={56} rx={5}
         fill="#1e293b" stroke="#475569" strokeWidth={1} />
-      <text x={tx} y={21} fill={COLORS.capped} fontSize={10} fontWeight={600} textAnchor="middle">
+      <text x={tx} y={21} fill={COLORS.split} fontSize={10} fontWeight={600} textAnchor="middle">
         Split  {fmt(splitNet, 0)}
       </text>
       <text x={tx} y={35} fill={COLORS.rent} fontSize={10} fontWeight={600} textAnchor="middle">
         Rental  {fmt(rentNet, 0)}
       </text>
-      <text x={tx} y={50} fill={splitBetter ? COLORS.capped : COLORS.rent} fontSize={9} textAnchor="middle">
+      <text x={tx} y={50} fill={splitBetter ? COLORS.split : COLORS.rent} fontSize={9} textAnchor="middle">
         {splitBetter ? 'split' : 'rental'} +{fmt(diff, 0)}/mo
       </text>
     </g>
@@ -112,16 +110,16 @@ export default function BreakevenChart({ params }) {
       <div className="chart-custom-legend">
         <div className="chart-legend-lines">
           <span className="legend-item">
-            <LineSwatch color={COLORS.capped} />
-            Revenue Split
+            <LineSwatch color={COLORS.split} />
+            Revenue Split (solid)
           </span>
           <span className="legend-item">
-            <LineSwatch color={COLORS.rent} />
-            Room Rental
+            <LineSwatch color={COLORS.rent} dashed />
+            Room Rental (dashed)
           </span>
           <span className="legend-item">
             <svg width="14" height="14" style={{ verticalAlign: 'middle', flexShrink: 0 }}>
-              <circle cx="7" cy="7" r="5.5" fill="white" stroke="#6366f1" strokeWidth="2" />
+              <circle cx="7" cy="7" r="5.5" fill="white" stroke={COLORS.current} strokeWidth="2" />
             </svg>
             Your caseload
           </span>
@@ -130,7 +128,7 @@ export default function BreakevenChart({ params }) {
           {showBreakeven ? (
             <>
               <span className="legend-item">
-                <span className="legend-zone-swatch zone-teal" />Split pays more
+                <span className="legend-zone-swatch zone-blue" />Split pays more
               </span>
               <span className="legend-item">
                 <span className="legend-zone-swatch zone-orange" />Rental pays more
@@ -138,7 +136,7 @@ export default function BreakevenChart({ params }) {
             </>
           ) : breakeven === null ? (
             <span className="legend-item">
-              <span className="legend-zone-swatch zone-teal" />Split always pays more
+              <span className="legend-zone-swatch zone-blue" />Split always pays more
             </span>
           ) : (
             <span className="legend-item">
@@ -154,13 +152,13 @@ export default function BreakevenChart({ params }) {
 
           {showBreakeven ? (
             <>
-              <ReferenceArea x1={8}   x2={beX} fill="rgba(13,148,136,0.08)"  ifOverflow="hidden" />
-              <ReferenceArea x1={beX} x2={35}  fill="rgba(249,115,22,0.07)" ifOverflow="hidden" />
+              <ReferenceArea x1={8}   x2={beX} fill="rgba(59,130,246,0.10)"  ifOverflow="hidden" />
+              <ReferenceArea x1={beX} x2={35}  fill="rgba(249,115,22,0.10)" ifOverflow="hidden" />
             </>
           ) : breakeven === null ? (
-            <ReferenceArea x1={8} x2={35} fill="rgba(13,148,136,0.08)" ifOverflow="hidden" />
+            <ReferenceArea x1={8} x2={35} fill="rgba(59,130,246,0.10)" ifOverflow="hidden" />
           ) : (
-            <ReferenceArea x1={8} x2={35} fill="rgba(249,115,22,0.07)" ifOverflow="hidden" />
+            <ReferenceArea x1={8} x2={35} fill="rgba(249,115,22,0.10)" ifOverflow="hidden" />
           )}
 
           <XAxis
@@ -181,7 +179,7 @@ export default function BreakevenChart({ params }) {
 
           <ReferenceLine
             x={cur}
-            stroke="#6366f1"
+            stroke={COLORS.current}
             strokeWidth={1.5}
             strokeDasharray="4 4"
             label={<CurrentCallout splitNet={curNet} rentNet={curRent} cur={cur} />}
@@ -189,9 +187,9 @@ export default function BreakevenChart({ params }) {
           {showBreakeven && (
             <ReferenceLine
               x={beX}
-              stroke="#94a3b8"
-              strokeDasharray="4 4"
-              label={{ value: `↑ models tie at ${beX} pts/wk`, fill: '#94a3b8', fontSize: 10, position: 'insideTopRight' }}
+              stroke="#64748b"
+              strokeWidth={1}
+              strokeDasharray="3 3"
             />
           )}
 
@@ -199,14 +197,15 @@ export default function BreakevenChart({ params }) {
             type="monotone"
             dataKey={capEnabled ? 'netCapped' : 'netUncapped'}
             name="Revenue Split"
-            stroke={COLORS.capped} strokeWidth={2.5}
+            stroke={COLORS.split} strokeWidth={2.5}
             dot={(props) => <CurrentDot {...props} currentPts={cur} />}
             activeDot={{ r: 5 }}
           />
           <Line
             type="monotone" dataKey="netRent"
-            name={`Rent ($${params.roomRent.toLocaleString()}/mo)`}
-            stroke={COLORS.rent} strokeWidth={2}
+            name="Room Rental"
+            stroke={COLORS.rent} strokeWidth={2.5}
+            strokeDasharray="6 4"
             dot={(props) => <CurrentDot {...props} currentPts={cur} />}
             activeDot={{ r: 5 }}
           />
