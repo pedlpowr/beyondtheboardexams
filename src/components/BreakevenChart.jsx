@@ -92,16 +92,6 @@ export default function BreakevenChart({ params }) {
   const curNet  = curData ? (capEnabled ? curData.netCapped : curData.netUncapped) : null
   const curRent = curData?.netRent ?? null
 
-  const capNote = capThresholdPts != null && capThresholdPts > 8 && capThresholdPts < 35
-    ? ` The blue line steepens at ~${Math.round(capThresholdPts)} pts/wk — that's where the clinic's fee hits its cap and your share grows faster.`
-    : ''
-
-  const beNote = breakeven === null
-    ? { type: 'warning', text: `With these costs, the revenue split always pays more than room rental.${capNote}` }
-    : breakeven > 35
-    ? { type: 'warning', text: `Room rental ($${(params.roomRent + params.selfPaidOverhead).toLocaleString()}/mo total) doesn't become the better deal within the 8–35 pt/wk range shown.${capNote}` }
-    : { type: 'good',    text: `Room rental pays more above ~${breakeven.toFixed(1)} pts/week. Below that, the revenue split puts more in your pocket.${capNote}` }
-
   const showBreakeven = breakeven !== null && breakeven > 8 && breakeven <= 35
   const beX           = showBreakeven ? Math.round(breakeven) : null
 
@@ -111,6 +101,16 @@ export default function BreakevenChart({ params }) {
   const capX = capThresholdPts != null && capThresholdPts > 8 && capThresholdPts < 35
     ? Math.round(capThresholdPts)
     : null
+
+  const capNote = capX
+    ? ` The blue line steepens at ~${capX} pts/wk — that's where the clinic's fee hits its cap and your share grows faster.`
+    : ''
+
+  const beNote = breakeven === null
+    ? { type: 'warning', text: `With these costs, the revenue split always pays more than room rental.${capNote}` }
+    : breakeven > 35
+    ? { type: 'warning', text: `Room rental ($${(params.roomRent + params.selfPaidOverhead).toLocaleString()}/mo total) doesn't become the better deal within the 8–35 pt/wk range shown.${capNote}` }
+    : { type: 'good',    text: `Room rental pays more above ~${breakeven.toFixed(1)} pts/week. Below that, the revenue split puts more in your pocket.${capNote}` }
 
   return (
     <div className="chart-wrap">
@@ -207,10 +207,10 @@ export default function BreakevenChart({ params }) {
             <ReferenceLine
               x={capX}
               stroke={COLORS.split}
-              strokeWidth={1}
-              strokeOpacity={0.4}
-              strokeDasharray="2 3"
-              label={{ value: 'cap starts', fill: '#93c5fd', fontSize: 9, position: 'insideBottomRight' }}
+              strokeWidth={1.5}
+              strokeOpacity={0.7}
+              strokeDasharray="4 3"
+              label={{ value: 'cap starts', fill: '#93c5fd', fontSize: 10, fontWeight: 600, position: 'insideTopRight' }}
             />
           )}
 
