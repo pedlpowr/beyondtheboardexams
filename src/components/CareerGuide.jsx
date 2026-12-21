@@ -22,29 +22,29 @@ const PHASE_LABELS = {
 }
 
 const PHASE_SUMMARY = {
-  early: 'The highest-risk window. Injuries most often begin here - many before therapists realise it. Prioritise technique and gradual load-building over filling your schedule.',
+  early: 'The highest-risk window. Injuries most often begin here — many before therapists realise it. Prioritise technique and gradual load-building over filling your schedule.',
   mid:   'Typically peak caseload years. Sustainable for most at 20–25 sessions/week, but start building income that doesn\'t depend entirely on hands-on hours.',
-  late:  'Pain tends to be more severe and more likely to force an involuntary cut in hours. Plan the transition ahead of time - don\'t let an injury decide it for you.',
+  late:  'Pain tends to be more severe and more likely to force an involuntary cut in hours. Plan the transition ahead of time — don\'t let an injury decide it for you.',
 }
 
 const PHASE_ADVICE = {
   early: [
-    { heading: 'Treat years 0–5 as the danger zone', body: 'Being under 30 with five years of experience or less is a documented risk factor for low back pain in physiotherapy research. Many new grads fill schedules as fast as possible to pay off school - that\'s exactly the wrong time to max out.' },
+    { heading: 'Treat years 0–5 as the danger zone', body: 'Being under 30 with five years of experience or less is a documented risk factor for low back pain in physiotherapy research. Many new grads fill schedules as fast as possible to pay off school — that\'s exactly the wrong time to max out.' },
     { heading: 'Build caseload like an athlete builds training load', body: 'Increase step by step rather than jumping to a full schedule. The connection between daily hours of client contact and injury risk supports watching daily load, not just the weekly total.' },
     { heading: 'The shape of your day matters as much as the total', body: 'Risk comes from sessions stacked on top of each other, not from any single treatment. Breaks between clients, mixing deep and lighter work, and avoiding long sessions back-to-back all reduce that load.' },
     { heading: 'Protect your hands and thumbs first', body: 'Wrist and hand pain are among the most commonly reported problems. Pinch grip is a documented risk factor. Use forearms, elbows, and tools so thumbs aren\'t doing all the deep pressure work.' },
     { heading: 'Treat pain as information, not something to push through', body: 'Many therapists get informal help from colleagues instead of addressing injuries properly, keeping the problem hidden. If something persists more than a couple of weeks, get it assessed.' },
-    { heading: 'Set up your finances so your body isn\'t your only lever', body: 'When income depends on client count, there\'s constant pressure to book more. Set prices high enough that a sustainable caseload pays your bills. Keep a cash buffer. Get disability insurance early while you\'re healthy and it\'s cheaper. Budget for CE - high continuing education costs were linked to injury-forced work reduction, possibly because therapists skip training that would protect them.' },
+    { heading: 'Set up your finances so your body isn\'t your only lever', body: 'When income depends on client count, there\'s constant pressure to book more. Set prices high enough that a sustainable caseload pays your bills. Keep a cash buffer. Get disability insurance early while you\'re healthy and it\'s cheaper. Budget for CE — high continuing education costs were linked to injury-forced work reduction, possibly because therapists skip training that would protect them.' },
   ],
   mid: [
-    { heading: 'Peak caseload - build in a ceiling', body: 'Experienced practitioners commonly cite 20–25 sessions/week as a rough sustainable limit. Treat that as a starting point to adjust to your own body and the kind of work you do - not a research-backed number.' },
+    { heading: 'Peak caseload — build in a ceiling', body: 'Experienced practitioners commonly cite 20–25 sessions/week as a rough sustainable limit. Treat that as a starting point to adjust to your own body and the kind of work you do — not a research-backed number.' },
     { heading: 'Diversify income away from hands-on hours', body: 'Specialising can let you charge more per session for fewer sessions. Teaching, mentoring, supervising, or clinic ownership are other ways to maintain income without proportional body load.' },
-    { heading: 'Conditioning stays non-negotiable', body: 'Grip strength, shoulder stability, core work, and cardio - along with getting regular treatment yourself. Therapists who reported coping well in the Ontario survey described active self-care.' },
-    { heading: 'Keep CE current', body: 'High CE costs were associated with injury-forced cutbacks, likely because therapists skip training they can\'t afford. Techniques that protect your body - proper mechanics, tool use, body weight leverage - are worth prioritising.' },
+    { heading: 'Conditioning stays non-negotiable', body: 'Grip strength, shoulder stability, core work, and cardio — along with getting regular treatment yourself. Therapists who reported coping well in the Ontario survey described active self-care.' },
+    { heading: 'Keep CE current', body: 'High CE costs were associated with injury-forced cutbacks, likely because therapists skip training they can\'t afford. Techniques that protect your body — proper mechanics, tool use, body weight leverage — are worth prioritising.' },
   ],
   late: [
     { heading: 'Plan the shift before an injury forces it', body: 'Later in a career, pain tends to be more severe and more likely to cause an involuntary reduction in hours. Many long-career therapists have made the transition to fewer, higher-value sessions or moved into education, assessment-heavy work, or management.' },
-    { heading: 'Fewer, better-paid sessions beats more sessions', body: 'If you can command a higher fee, 15 sessions at $160 may net you more than 22 at $130 - with significantly less load on your body. The calculator can help you model this.' },
+    { heading: 'Fewer, better-paid sessions beats more sessions', body: 'If you can command a higher fee, 15 sessions at $160 may net you more than 22 at $130 — with significantly less load on your body. The calculator can help you model this.' },
     { heading: 'Education, mentorship, and clinic roles', body: 'Supervision, teaching, and clinic ownership are common later-career pivots. They draw on accumulated clinical knowledge without the same repetitive physical load.' },
     { heading: 'Don\'t skip the financial planning', body: 'If a forced reduction is coming, having disability coverage and savings built up over the peak years makes an enormous difference in what that transition looks like.' },
   ],
@@ -102,7 +102,7 @@ export default function CareerGuide({ params, careerPhase, onPhaseChange }) {
           </div>
         </div>
         <div className="check-caveat">
-          No evidence-based limit exists - these thresholds reflect practitioner experience, not research.
+          No evidence-based limit exists — these thresholds reflect practitioner experience, not research.
         </div>
       </div>
 

@@ -114,7 +114,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
     throw new Error(`Klaviyo subscription error ${subResponse.status}: ${text}`)
   }
 
-  // Fire event - this is what triggers the results email flow
+  // Fire event — this is what triggers the results email flow
   // Template variables use {{ event.X }} syntax, which always resolves reliably
   const eventResponse = await fetch(
     `https://a.klaviyo.com/client/events/?company_id=${PUBLIC_KEY}`,

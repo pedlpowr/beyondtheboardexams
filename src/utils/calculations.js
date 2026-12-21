@@ -125,7 +125,7 @@ export function calcWastedWork(params) {
   const splitWins = splitNet > rentNet
 
   // Marginal earning per extra patient on the LOSING arrangement
-  // - determines how many extra sessions close the gap
+  // — determines how many extra sessions close the gap
   let loserMarginalPerTx
   if (splitWins) {
     // Rental is losing: therapist keeps 100% of each extra treatment

@@ -95,7 +95,7 @@ export default function Wizard({ onComplete, onSkip }) {
             : <span />
           }
           <button className="wizard-skip-btn" onClick={onSkip}>
-            Skip - use defaults
+            Skip — use defaults
           </button>
         </div>
       </div>
@@ -110,7 +110,7 @@ function buildSteps(answers) {
     {
       key: 'fee',
       question: 'What do you charge per session?',
-      sub: 'Your rate for a 60-minute massage therapy session. Not sure yet? Pick the closest - you can change it after.',
+      sub: 'Your rate for a 60-minute massage therapy session. Not sure yet? Pick the closest — you can change it after.',
       allowCustom: true,
       prefix: '$',
       placeholder: 'e.g. 135',
@@ -125,7 +125,7 @@ function buildSteps(answers) {
     {
       key: 'gstCollected',
       question: 'Do you collect GST from clients?',
-      sub: 'In BC you only need to register for GST once you earn over $30,000/year. Many new grads don\'t collect it yet - that\'s completely fine.',
+      sub: 'In BC you only need to register for GST once you earn over $30,000/year. Many new grads don\'t collect it yet — that\'s completely fine.',
       options: [
         { label: 'Yes, I collect it', value: true,  sub: 'I\'m GST registered' },
         { label: 'No, not yet',       value: false, sub: 'Under $30k/yr or just starting' },
@@ -147,7 +147,7 @@ function buildSteps(answers) {
 
     {
       key: 'arrangement',
-      question: 'What clinic arrangement are you in - or considering?',
+      question: 'What clinic arrangement are you in — or considering?',
       sub: 'The calculator shows all models side by side. This just tells us what to set up first.',
       options: [
         { label: 'Revenue split',      value: 'split',  sub: 'Clinic takes a % of each session fee' },
@@ -164,11 +164,11 @@ function buildSteps(answers) {
     steps.push({
       key: 'capEnabled',
       question: 'Does your clinic set a maximum on their monthly fee?',
-      sub: 'Some clinics cap what they collect each month. Once you hit that ceiling, every extra dollar goes entirely to you - it\'s a big deal when you\'re busy. Check your contract, or ask.',
+      sub: 'Some clinics cap what they collect each month. Once you hit that ceiling, every extra dollar goes entirely to you — it\'s a big deal when you\'re busy. Check your contract, or ask.',
       options: [
-        { label: 'Yes - there\'s a maximum',    value: true,  sub: 'The clinic\'s cut is capped each month' },
-        { label: 'No - they take % every time', value: false, sub: 'No ceiling on the clinic\'s share' },
-        { label: 'Not sure',                     value: true,  sub: 'We\'ll assume there is one - adjust later' },
+        { label: 'Yes — there\'s a maximum',    value: true,  sub: 'The clinic\'s cut is capped each month' },
+        { label: 'No — they take % every time', value: false, sub: 'No ceiling on the clinic\'s share' },
+        { label: 'Not sure',                     value: true,  sub: 'We\'ll assume there is one — adjust later' },
       ],
     })
 
@@ -176,7 +176,7 @@ function buildSteps(answers) {
       steps.push({
         key: 'capAmount',
         question: 'What\'s the most the clinic collects from you per month?',
-        sub: 'This is the cap - the ceiling on the clinic\'s cut. It\'s usually written in your contract. Common BC amounts:',
+        sub: 'This is the cap — the ceiling on the clinic\'s cut. It\'s usually written in your contract. Common BC amounts:',
         allowCustom: true,
         prefix: '$',
         placeholder: 'e.g. 2500',
@@ -194,7 +194,7 @@ function buildSteps(answers) {
     steps.push({
       key: 'rent',
       question: 'What\'s your monthly room rental fee?',
-      sub: 'The fixed amount you pay the clinic each month - whether you see 5 clients or 25.',
+      sub: 'The fixed amount you pay the clinic each month — whether you see 5 clients or 25.',
       allowCustom: true,
       prefix: '$',
       placeholder: 'e.g. 1600',
@@ -214,7 +214,7 @@ function buildSteps(answers) {
         { label: 'Minimal',    value: 150, sub: '~$150/mo · oil and basic supplies only' },
         { label: 'Typical',    value: 300, sub: '~$300/mo · linens, oil, Jane, laundry' },
         { label: 'Full setup', value: 550, sub: '~$550/mo · includes reception service' },
-        { label: 'Not sure',   value: 300, sub: 'Start with $300 - easy to adjust later' },
+        { label: 'Not sure',   value: 300, sub: 'Start with $300 — easy to adjust later' },
       ],
     })
   }

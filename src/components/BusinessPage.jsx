@@ -25,7 +25,7 @@ export default function BusinessPage() {
           {[
             {
               feature: 'Legal Entity',
-              sole: 'Not a separate legal entity - you and the business are the same person in law.',
+              sole: 'Not a separate legal entity — you and the business are the same person in law.',
               hpc:  'Separate legal entity; the corporation holds assets and contracts independently.',
             },
             {
@@ -35,17 +35,17 @@ export default function BusinessPage() {
             },
             {
               feature: 'Ownership Rules',
-              sole: 'No restrictions - anyone can be a sole proprietor.',
-              hpc:  'All voting shareholders AND all Directors and Officers must be CCHPBC licensees; non-voting shares may be held by family members. Note: "RMT" cannot be used in a BC company name - it is reserved for Registered Music Teachers by BC Registries.',
+              sole: 'No restrictions — anyone can be a sole proprietor.',
+              hpc:  'All voting shareholders AND all Directors and Officers must be CCHPBC licensees; non-voting shares may be held by family members. Note: "RMT" cannot be used in a BC company name — it is reserved for Registered Music Teachers by BC Registries.',
             },
             {
               feature: 'Liability Protection',
-              sole: 'None - personal assets fully exposed to business creditors.',
+              sole: 'None — personal assets fully exposed to business creditors.',
               hpc:  'Commercial liability shielded by the corporation, but personal RMT professional liability insurance still required.',
             },
             {
               feature: 'Ongoing Admin',
-              sole: 'Minimal - no annual corporate filings, no T2 return, no shareholders register.',
+              sole: 'Minimal — no annual corporate filings, no T2 return, no shareholders register.',
               hpc:  'Annual corporate return ($43/yr), T2 corporate tax return + personal T1, CCHPBC permit renewal ($75/yr), separate bank account required.',
             },
           ].map(({ feature, sole, hpc }) => (
@@ -74,7 +74,7 @@ export default function BusinessPage() {
             <div className="biz-col-heading biz-col-heading-green">Sole Proprietorship</div>
             <p>
               You operate under your own name or a registered business name. All income flows directly
-              to your personal tax return (T1). There is no legal separation between you and the business -
+              to your personal tax return (T1). There is no legal separation between you and the business —
               any debts or legal judgments against the business are your personal responsibility.
             </p>
             <p style={{ marginTop: 12 }}>
@@ -97,7 +97,7 @@ export default function BusinessPage() {
               Once incorporated, the corporation earns the clinical revenue. You draw income from the
               corporation as salary (employment income) or dividends, or a combination of both. Income
               left inside the corporation is taxed at the small business rate (~11% in BC) rather than
-              your personal marginal rate - this is the primary financial advantage.
+              your personal marginal rate — this is the primary financial advantage.
             </p>
           </div>
         </div>
@@ -124,18 +124,18 @@ export default function BusinessPage() {
             },
             {
               feature: 'Tax Deferral',
-              sole: 'None - all income taxed in the year earned at personal rates.',
-              hpc:  'Significant - income left in the corp is taxed at ~11%; personal tax only when you withdraw it.',
+              sole: 'None — all income taxed in the year earned at personal rates.',
+              hpc:  'Significant — income left in the corp is taxed at ~11%; personal tax only when you withdraw it.',
             },
             {
               feature: 'How You Get Paid',
-              sole: 'Owner draws - all profit flows through to personal income automatically.',
-              hpc:  'Salary, dividends, or a mix - you choose timing and amount each year.',
+              sole: 'Owner draws — all profit flows through to personal income automatically.',
+              hpc:  'Salary, dividends, or a mix — you choose timing and amount each year.',
             },
             {
               feature: 'CPP Contributions',
-              sole: 'Mandatory - both employee and employer portions (self-employed rate ~11.9% on net earnings up to ceiling).',
-              hpc:  'Flexible - salary triggers CPP; dividends do not. Some choose minimal salary to reduce CPP costs (at the cost of future CPP benefits).',
+              sole: 'Mandatory — both employee and employer portions (self-employed rate ~11.9% on net earnings up to ceiling).',
+              hpc:  'Flexible — salary triggers CPP; dividends do not. Some choose minimal salary to reduce CPP costs (at the cost of future CPP benefits).',
             },
             {
               feature: 'GST/HST',
@@ -169,17 +169,17 @@ export default function BusinessPage() {
             <div className="biz-pros">
               <div className="biz-pros-label">Pros</div>
               <ul>
-                <li>Low cost - saves approximately $2,000–$3,500/year in accounting and filing fees vs. incorporation</li>
-                <li>Simple bookkeeping - one T1 return, no corporate minutes or shareholders register</li>
-                <li>Easy transition later - a Section 85 rollover lets you transfer assets into a corporation tax-deferred if you incorporate down the road</li>
+                <li>Low cost — saves approximately $2,000–$3,500/year in accounting and filing fees vs. incorporation</li>
+                <li>Simple bookkeeping — one T1 return, no corporate minutes or shareholders register</li>
+                <li>Easy transition later — a Section 85 rollover lets you transfer assets into a corporation tax-deferred if you incorporate down the road</li>
               </ul>
             </div>
             <div className="biz-cons">
               <div className="biz-cons-label">Cons</div>
               <ul>
-                <li>Zero tax deferral - all income taxed immediately at personal rates (up to 53.5% combined in BC)</li>
+                <li>Zero tax deferral — all income taxed immediately at personal rates (up to 53.5% combined in BC)</li>
                 <li>Personal assets fully exposed to business creditors and commercial claims</li>
-                <li>Mandatory CPP on all net business earnings - no flexibility to reduce this</li>
+                <li>Mandatory CPP on all net business earnings — no flexibility to reduce this</li>
               </ul>
             </div>
           </div>
@@ -189,16 +189,16 @@ export default function BusinessPage() {
               <div className="biz-pros-label">Pros</div>
               <ul>
                 <li>Tax deferral on retained earnings at ~11% corporate rate vs. up to 53.5% personal rate</li>
-                <li>Compensation flexibility - choose salary, dividends, or a mix to manage personal tax year-to-year</li>
-                <li>Commercial liability shield - the corporation absorbs business debts (personal professional liability still required)</li>
+                <li>Compensation flexibility — choose salary, dividends, or a mix to manage personal tax year-to-year</li>
+                <li>Commercial liability shield — the corporation absorbs business debts (personal professional liability still required)</li>
               </ul>
             </div>
             <div className="biz-cons">
               <div className="biz-cons-label">Cons</div>
               <ul>
-                <li>High admin costs - expect $2,000–$3,500+/year more in accounting, plus incorporation and permit fees</li>
-                <li>No net tax benefit if you spend 100% of earnings personally - tax integration means similar total tax, minus the extra fees</li>
-                <li>Ongoing regulatory obligations - CCHPBC permit renewal, annual corporate filings, separate accounts</li>
+                <li>High admin costs — expect $2,000–$3,500+/year more in accounting, plus incorporation and permit fees</li>
+                <li>No net tax benefit if you spend 100% of earnings personally — tax integration means similar total tax, minus the extra fees</li>
+                <li>Ongoing regulatory obligations — CCHPBC permit renewal, annual corporate filings, separate accounts</li>
               </ul>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function BusinessPage() {
         <div className="biz-rule-grid">
           <div className="biz-rule-card biz-rule-green">
             <div className="biz-rule-heading">Stay as Sole Proprietor if…</div>
-            <p>You're in your first 1–3 years, have low overhead, or need most of your income for personal living expenses. If you're spending nearly everything you earn, incorporation adds cost with little benefit - the tax deferral advantage only applies to income you actually leave inside the corporation.</p>
+            <p>You're in your first 1–3 years, have low overhead, or need most of your income for personal living expenses. If you're spending nearly everything you earn, incorporation adds cost with little benefit — the tax deferral advantage only applies to income you actually leave inside the corporation.</p>
           </div>
           <div className="biz-rule-card biz-rule-blue">
             <div className="biz-rule-heading">Consider Incorporating if…</div>

@@ -8,7 +8,7 @@ const PILLARS = [
     cls: 'pillar-teal',
     num: '01',
     heading: 'Clinical Confidence',
-    desc: 'Move from student routines to sharp, evidence-informed treatment plans that actually get results - in 45 or 60 minutes.',
+    desc: 'Move from student routines to sharp, evidence-informed treatment plans that actually get results — in 45 or 60 minutes.',
     cta: null,
     ctaLabel: 'Coming soon',
     ctaHref: null,
@@ -17,7 +17,7 @@ const PILLARS = [
     cls: 'pillar-sky',
     num: '02',
     heading: 'Business & Practice Systems',
-    desc: 'Decode the financial and admin hurdles of BC RMT life - from percentage splits and GST to clinic contracts and direct billing.',
+    desc: 'Decode the financial and admin hurdles of BC RMT life — from percentage splits and GST to clinic contracts and direct billing.',
     cta: 'Business Structure',
     ctaHref: '/?view=business',
   },
@@ -147,7 +147,7 @@ export default function HomePage() {
               Everything massage therapy school didn't teach you.
             </h2>
             <p className="home-subheadline">
-              Practical guides, clinic contract tools, and career frameworks - from your first split agreement to a sustainable 20-year practice.
+              Practical guides, clinic contract tools, and career frameworks — from your first split agreement to a sustainable 20-year practice.
             </p>
             <div className="home-hero-ctas">
               <a href="/?view=calculator" className="home-cta-primary">
@@ -166,7 +166,7 @@ export default function HomePage() {
         <section className="home-pillars-section">
           <div className="home-section-wrap">
             <p className="home-section-eyebrow">Three Core Pillars</p>
-            <h2 className="home-section-heading">Built for your first year - and your twentieth.</h2>
+            <h2 className="home-section-heading">Built for your first year — and your twentieth.</h2>
             <div className="home-pillars-grid">
               {PILLARS.map((p) => (
                 <article key={p.num} className={`home-pillar ${p.cls}`}>
@@ -194,7 +194,7 @@ export default function HomePage() {
             <h2 className="home-section-heading">Estimate your BC RMT take-home pay.</h2>
             <p className="home-calc-intro">
               Adjust the sliders for a ballpark figure. The full calculator below compares
-              revenue split vs. room rental, finds your breakeven caseload, and models cap thresholds - built to your exact numbers.
+              revenue split vs. room rental, finds your breakeven caseload, and models cap thresholds — built to your exact numbers.
             </p>
             <CalcPreview />
 
@@ -203,7 +203,7 @@ export default function HomePage() {
               <div>
                 <p className="home-calc-cta-heading">Ready for the full picture?</p>
                 <p className="home-calc-cta-desc">
-                  The compensation calculator shows split vs. room rental side by side, your breakeven caseload, how a monthly cap changes your take-home at every volume, and an interactive chart - all tuned to your actual fee and contract.
+                  The compensation calculator shows split vs. room rental side by side, your breakeven caseload, how a monthly cap changes your take-home at every volume, and an interactive chart — all tuned to your actual fee and contract.
                 </p>
               </div>
               <a href="/?view=calculator" className="home-cta-primary home-cta-nowrap">

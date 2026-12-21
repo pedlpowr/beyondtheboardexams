@@ -8,7 +8,7 @@ export default function InsightStrip({ params, annual }) {
       <div className="insight-strip insight-neutral">
         <span className="insight-icon">＝</span>
         <div>
-          <strong>Breakeven</strong> - at {params.patientsPerWeek} pts/wk both arrangements
+          <strong>Breakeven</strong> — at {params.patientsPerWeek} pts/wk both arrangements
           earn the same net income.
         </div>
       </div>
@@ -32,7 +32,7 @@ export default function InsightStrip({ params, annual }) {
           <strong>{w.extraPtsPerWeek.toFixed(1)} extra patient{w.extraPtsPerWeek.toFixed(1) === '1.0' ? '' : 's'}/week</strong>
           {' '}({w.extraTxPerMonth.toFixed(1)} sessions/month,{' '}
           <strong>~{Math.round(w.extraTxPerYear)} sessions/year</strong>){' '}
-          just to match - that's {Math.round(w.extraTxPerYear)} treatments of work for{' '}
+          just to match — that's {Math.round(w.extraTxPerYear)} treatments of work for{' '}
           <strong>$0 extra income</strong>.
         </p>
       </div>

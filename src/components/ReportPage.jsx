@@ -134,13 +134,13 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
                   {fmt(treatmentFeeGross)} per 60-min session
                   {gstEnabled
                     ? ` (incl. ${gstRate}% ${gstRate === 5 ? 'GST' : 'HST'} · pre-tax base ${fmt(preGstFee)})`
-                    : ' (GST/HST not collected - full fee is revenue)'}
+                    : ' (GST/HST not collected — full fee is revenue)'}
                 </td>
               </tr>
               <tr>
                 <td>Revenue Split</td>
                 <td>
-                  {splitPct}% therapist · {clinicPct}% clinic - with {fmt(capAmount, 0)}/month cap on clinic's share
+                  {splitPct}% therapist · {clinicPct}% clinic — with {fmt(capAmount, 0)}/month cap on clinic's share
                 </td>
               </tr>
               <tr>
@@ -150,7 +150,7 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
               <tr>
                 <td>Cap Threshold</td>
                 <td>
-                  Reached at {fmt(capThresholdGross)} gross/month (~{capThresholdWkly.toFixed(1)} pts/wk) -
+                  Reached at {fmt(capThresholdGross)} gross/month (~{capThresholdWkly.toFixed(1)} pts/wk) —
                   applies at every caseload shown in this report
                 </td>
               </tr>
@@ -209,7 +209,7 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
           </table>
         </div>
         <p className="report-table-note">
-          The uncapped {clinicPct}% clinic fee exceeds {fmt(capAmount, 0)}/month at every caseload shown above -
+          The uncapped {clinicPct}% clinic fee exceeds {fmt(capAmount, 0)}/month at every caseload shown above —
           the cap applies throughout, so "Capped {fmt(capAmount, 0)}" is always the better option vs. uncapped.
         </p>
       </section>
@@ -247,7 +247,7 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
         </div>
         <p className="report-table-note">
           * {fmt(tiers[0], 0)}/month rent · annual net before self-paid overhead. At {fmt(tiers[0], 0)}/month rent you keep an extra{' '}
-          {fmt(capAmount - tiers[0], 0)}/month ({fmt((capAmount - tiers[0]) * 12, 0)}/year) vs. the capped split -
+          {fmt(capAmount - tiers[0], 0)}/month ({fmt((capAmount - tiers[0]) * 12, 0)}/year) vs. the capped split —
           but only if your self-paid overhead stays below that margin.
         </p>
       </section>
@@ -256,8 +256,8 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
       <div className="report-callout report-callout-closing">
         <div className="rcc-heading">Bottom Line</div>
         <p>
-          The {fmt(capAmount, 0)}/month cap kicks in at just ~{capThresholdWkly.toFixed(1)} patients per week - below your
-          starting caseload - so you benefit from day one. Scaling from 16 to 25 patients/week
+          The {fmt(capAmount, 0)}/month cap kicks in at just ~{capThresholdWkly.toFixed(1)} patients per week — below your
+          starting caseload — so you benefit from day one. Scaling from 16 to 25 patients/week
           grows your monthly take-home from{' '}
           <strong>{fmt(r16.netCapped)}</strong> to <strong>{fmt(r25.netCapped)}</strong> while your clinic
           cost stays fixed at {fmt(capAmount, 0)}/month (all supplies, software, and reception included).
