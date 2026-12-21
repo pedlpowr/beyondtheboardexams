@@ -1149,7 +1149,7 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
   .site-nav-burger { display: flex; }
   .site-nav-wrapper {
     position: absolute; top: 0; right: 14px;
-    height: 72px; display: flex; align-items: center;
+    height: 60px; display: flex; align-items: center;
   }
 }
 
