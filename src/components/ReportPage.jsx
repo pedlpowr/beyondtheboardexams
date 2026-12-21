@@ -41,7 +41,7 @@ function calcAnnual(ppw, { treatmentFeeGross, splitRatio, capAmount }) {
   }
 }
 
-export default function ReportPage({ params = {}, name = '', rentalTiers: propTiers }) {
+export default function ReportPage({ params = {}, name = '', rentalTiers: propTiers, ppw = null, userRent = null, userOverhead = 0 }) {
   const {
     treatmentFeeGross = 136.50,
     gstRate           = 5,
@@ -64,10 +64,10 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   const tiers        = propTiers || [1200, 1600, 2000, 2500]
 
   const p = { treatmentFeeGross, splitRatio, capAmount, weeksPerMonth, daysPerWeek }
-  const monthlyRows = patientRange.map(ppw => calcMonthly(ppw, p))
-  const annualRows  = annualSubset.map(ppw => calcAnnual(ppw, { treatmentFeeGross, splitRatio, capAmount }))
+  const monthlyRows = patientRange.map(n => calcMonthly(n, p))
+  const annualRows  = annualSubset.map(n => calcAnnual(n, { treatmentFeeGross, splitRatio, capAmount }))
 
-  const annualNetRental = (ppw, tier) => ppw * 52 * treatmentFeeGross - tier * 12
+  const annualNetRental = (n, tier) => n * 52 * treatmentFeeGross - tier * 12
 
   const splitPct  = Math.round(splitRatio * 100)
   const clinicPct = Math.round(clinicRatio * 100)
@@ -75,6 +75,19 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   const r25       = monthlyRows[9]
   const a25       = annualRows[annualRows.length - 1]
   const today     = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
+
+  // Winner at the user's specific caseload
+  const winnerPpw        = ppw && ppw >= 16 && ppw <= 25 ? ppw : null
+  const winnerRow        = winnerPpw ? calcMonthly(winnerPpw, p) : null
+  const userRentTotal    = userRent !== null ? userRent + userOverhead : null
+  const winnerSplitNet   = winnerRow ? winnerRow.netCapped : null
+  const winnerRentalNet  = winnerRow && userRentTotal !== null ? winnerRow.grossMonthly - userRentTotal : null
+  const winnerOption     = winnerRentalNet !== null
+    ? (winnerRentalNet >= winnerSplitNet ? 'Room Rental' : 'Capped Split')
+    : null
+  const winnerDiff       = winnerRentalNet !== null
+    ? Math.abs(winnerRentalNet - winnerSplitNet)
+    : null
 
   return (
     <PageShell current={null} subtitle="RMT Compensation Calculator">
@@ -115,11 +128,19 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
           <div className="rsc-value">~{capThresholdWkly.toFixed(1)} pts/wk</div>
           <div className="rsc-sub">{capThresholdTx.toFixed(0)} treatments/month</div>
         </div>
-        <div className="report-stat-card">
-          <div className="rsc-label">Annual Savings with Cap</div>
-          <div className="rsc-value rsc-green">{fmt(a25.annualSavings)}</div>
-          <div className="rsc-sub">vs. uncapped 30% at 25 pts/wk</div>
-        </div>
+        {winnerOption ? (
+          <div className="report-stat-card rsc-winner">
+            <div className="rsc-label">Winner at {winnerPpw} pts/wk</div>
+            <div className="rsc-value rsc-winner-val">{winnerOption}</div>
+            <div className="rsc-sub">{fmt(winnerDiff, 0)}/mo more than the alternative</div>
+          </div>
+        ) : (
+          <div className="report-stat-card">
+            <div className="rsc-label">Annual Savings with Cap</div>
+            <div className="rsc-value rsc-green">{fmt(a25.annualSavings)}</div>
+            <div className="rsc-sub">vs. uncapped 30% at 25 pts/wk</div>
+          </div>
+        )}
       </div>
 
       {/* ── 1. Parameters ── */}
@@ -255,15 +276,27 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
       {/* ── Closing Callout ── */}
       <div className="report-callout report-callout-closing">
         <div className="rcc-heading">Bottom Line</div>
-        <p>
-          The {fmt(capAmount, 0)}/month cap kicks in at just ~{capThresholdWkly.toFixed(1)} patients per week — below your
-          starting caseload — so you benefit from day one. Scaling from 16 to 25 patients/week
-          grows your monthly take-home from{' '}
-          <strong>{fmt(r16.netCapped)}</strong> to <strong>{fmt(r25.netCapped)}</strong> while your clinic
-          cost stays fixed at {fmt(capAmount, 0)}/month (all supplies, software, and reception included).
-          Over a full year at 25 patients/week, the cap saves you{' '}
-          <strong>{fmt(a25.annualSavings)}</strong> vs. an uncapped 30% split.
-        </p>
+        {winnerOption ? (
+          <p>
+            At {winnerPpw} patients/week, <strong>{winnerOption}</strong> puts{' '}
+            <strong>{fmt(winnerDiff, 0)}/month more</strong> in your pocket
+            ({fmt(winnerDiff * 12, 0)}/year). The cap kicks in at ~{capThresholdWkly.toFixed(1)} pts/wk —
+            {winnerOption === 'Capped Split'
+              ? ` above your caseload, so the split is ahead here. If your volume grows past that threshold, the gap narrows and room rental may overtake it — check the table above.`
+              : ` your caseload is already above that point, so the split is growing faster, but the lower fixed cost of room rental still wins at this volume. Check the table above to see where the lines cross.`
+            }
+          </p>
+        ) : (
+          <p>
+            The {fmt(capAmount, 0)}/month cap kicks in at just ~{capThresholdWkly.toFixed(1)} patients per week — below your
+            starting caseload — so you benefit from day one. Scaling from 16 to 25 patients/week
+            grows your monthly take-home from{' '}
+            <strong>{fmt(r16.netCapped)}</strong> to <strong>{fmt(r25.netCapped)}</strong> while your clinic
+            cost stays fixed at {fmt(capAmount, 0)}/month (all supplies, software, and reception included).
+            Over a full year at 25 patients/week, the cap saves you{' '}
+            <strong>{fmt(a25.annualSavings)}</strong> vs. an uncapped 30% split.
+          </p>
+        )}
       </div>
 
       <footer className="report-footer">

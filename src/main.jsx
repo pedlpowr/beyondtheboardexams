@@ -36,7 +36,10 @@ function Root() {
       parseFloat(sp.get('rent3')) || 2000,
       parseFloat(sp.get('rent4')) || 2500,
     ]
-    return <ReportPage params={params} name={sp.get('name') || ''} rentalTiers={rentalTiers} />
+    const ppw         = parseInt(sp.get('ppw'))      || null
+    const userRent    = parseFloat(sp.get('rent'))   || null
+    const userOverhead= parseFloat(sp.get('overhead'))|| 0
+    return <ReportPage params={params} name={sp.get('name') || ''} rentalTiers={rentalTiers} ppw={ppw} userRent={userRent} userOverhead={userOverhead} />
   }
 
   if (view === 'calculator') return <App />

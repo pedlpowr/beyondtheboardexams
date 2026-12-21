@@ -12,6 +12,7 @@ function buildReportUrl(params, firstName) {
     overhead: params.selfPaidOverhead,
     gst:      params.gstRate,
     wpm:      params.weeksPerMonth,
+    ppw:      params.patientsPerWeek,
   }
   if (firstName) p.name = firstName
   return '/?' + new URLSearchParams(p).toString()

@@ -27,6 +27,7 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
     overhead: params.selfPaidOverhead,
     gst:      params.gstRate,
     wpm:      params.weeksPerMonth,
+    ppw:      params.patientsPerWeek,
   }
   if (firstName) reportParams.name = firstName
 

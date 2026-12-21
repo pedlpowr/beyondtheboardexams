@@ -1,93 +1,93 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf—8">
+  <meta name="viewport" content="width=device—width, initial—scale=1">
   <title>Your RMT Compensation Results</title>
 </head>
-<body style="margin:0;padding:0;background:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<body style="margin:0;padding:0;background:#0f172a;font—family:—apple—system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans—serif;">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0f172a;">
     <tr>
       <td align="center" style="padding:40px 20px;">
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max—width:580px;">
 
-          <!-- Wordmark -->
+          <!—— Wordmark ——>
           <tr>
-            <td style="padding-bottom:28px;">
-              <span style="font-size:14px;font-weight:700;color:#2dd4bf;letter-spacing:-0.01em;">Beyond the Board Exams</span>
+            <td style="padding—bottom:28px;">
+              <span style="font—size:14px;font—weight:700;color:#2dd4bf;letter—spacing:—0.01em;">Beyond the Board Exams</span>
             </td>
           </tr>
 
-          <!-- Main card -->
+          <!—— Main card ——>
           <tr>
-            <td style="background:#162033;border-radius:16px;border:1px solid rgba(148,163,184,0.15);padding:40px 40px 36px;">
+            <td style="background:#162033;border—radius:16px;border:1px solid rgba(148,163,184,0.15);padding:40px 40px 36px;">
 
-              <p style="margin:0 0 18px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#14b8a6;">Your Results &middot; {{ event.patients_per_week }} pts/wk</p>
+              <p style="margin:0 0 18px;font—size:11px;font—weight:700;text—transform:uppercase;letter—spacing:0.09em;color:#14b8a6;">Your Results &middot; {{ event.patients_per_week }} pts/wk</p>
 
-              <h1 style="margin:0 0 20px;font-size:26px;font-weight:800;color:#f8fafc;letter-spacing:-0.03em;line-height:1.25;">
-                {{ event.better_option }} wins - by ${{ event.diff_monthly }}/mo.
+              <h1 style="margin:0 0 20px;font—size:26px;font—weight:800;color:#f8fafc;letter—spacing:—0.03em;line—height:1.25;">
+                {{ event.better_option }} wins — by ${{ event.diff_monthly }}/mo.
               </h1>
 
-              <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#94a3b8;">{% if event.first_name %}Hi {{ event.first_name }}, here&rsquo;s{% else %}Here&rsquo;s{% endif %} what your numbers look like at {{ event.patients_per_week }} treatments per week.</p>
+              <p style="margin:0 0 24px;font—size:15px;line—height:1.7;color:#94a3b8;">{% if event.first_name %}Hi {{ event.first_name }}, here&rsquo;s{% else %}Here&rsquo;s{% endif %} what your numbers look like at {{ event.patients_per_week }} treatments per week.</p>
 
-              <!-- Comparison table -->
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);">
-                <!-- Header row -->
+              <!—— Comparison table ——>
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin—bottom:16px;border—radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,0.12);">
+                <!—— Header row ——>
                 <tr>
-                  <td width="40%" style="padding:10px 14px;background:rgba(148,163,184,0.06);border-bottom:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#475569;">Option</p>
+                  <td width="40%" style="padding:10px 14px;background:rgba(148,163,184,0.06);border—bottom:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0;font—size:11px;font—weight:700;text—transform:uppercase;letter—spacing:0.07em;color:#475569;">Option</p>
                   </td>
-                  <td style="padding:10px 14px;background:rgba(148,163,184,0.06);border-bottom:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#475569;">Monthly Net</p>
+                  <td style="padding:10px 14px;background:rgba(148,163,184,0.06);border—bottom:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0;font—size:11px;font—weight:700;text—transform:uppercase;letter—spacing:0.07em;color:#475569;">Monthly Net</p>
                   </td>
-                  <td style="padding:10px 14px;background:rgba(148,163,184,0.06);border-bottom:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#475569;">Annual Net</p>
+                  <td style="padding:10px 14px;background:rgba(148,163,184,0.06);border—bottom:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0;font—size:11px;font—weight:700;text—transform:uppercase;letter—spacing:0.07em;color:#475569;">Annual Net</p>
                   </td>
                 </tr>
-                <!-- Capped Split row -->
+                <!—— Capped Split row ——>
                 <tr>
-                  <td style="padding:14px;border-bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
-                    <p style="margin:0;font-size:13px;font-weight:600;color:#e2e8f0;">Capped Split</p>
+                  <td style="padding:14px;border—bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
+                    <p style="margin:0;font—size:13px;font—weight:600;color:#e2e8f0;">Capped Split</p>
                   </td>
-                  <td style="padding:14px;border-bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
-                    <p style="margin:0;font-size:15px;font-weight:700;color:#f8fafc;">${{ event.split_monthly }}</p>
+                  <td style="padding:14px;border—bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
+                    <p style="margin:0;font—size:15px;font—weight:700;color:#f8fafc;">${{ event.split_monthly }}</p>
                   </td>
-                  <td style="padding:14px;border-bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
-                    <p style="margin:0;font-size:13px;color:#64748b;">${{ event.split_annual }}</p>
+                  <td style="padding:14px;border—bottom:1px solid rgba(148,163,184,0.08);background:#162033;">
+                    <p style="margin:0;font—size:13px;color:#64748b;">${{ event.split_annual }}</p>
                   </td>
                 </tr>
-                <!-- Room Rental row -->
+                <!—— Room Rental row ——>
                 <tr>
                   <td style="padding:14px;background:#162033;">
-                    <p style="margin:0;font-size:13px;font-weight:600;color:#e2e8f0;">Room Rental</p>
+                    <p style="margin:0;font—size:13px;font—weight:600;color:#e2e8f0;">Room Rental</p>
                   </td>
                   <td style="padding:14px;background:#162033;">
-                    <p style="margin:0;font-size:15px;font-weight:700;color:#f8fafc;">${{ event.rental_monthly }}</p>
+                    <p style="margin:0;font—size:15px;font—weight:700;color:#f8fafc;">${{ event.rental_monthly }}</p>
                   </td>
                   <td style="padding:14px;background:#162033;">
-                    <p style="margin:0;font-size:13px;color:#64748b;">${{ event.rental_annual }}</p>
+                    <p style="margin:0;font—size:13px;color:#64748b;">${{ event.rental_annual }}</p>
                   </td>
                 </tr>
               </table>
 
-              <!-- Difference callout -->
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:32px;">
+              <!—— Difference callout ——>
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin—bottom:32px;">
                 <tr>
-                  <td style="padding:14px 16px;background:#0f172a;border-radius:8px;border:1px solid rgba(20,184,166,0.2);border-left:3px solid #14b8a6;">
-                    <p style="margin:0;font-size:13px;color:#94a3b8;line-height:1.6;">
+                  <td style="padding:14px 16px;background:#0f172a;border—radius:8px;border:1px solid rgba(20,184,166,0.2);border—left:3px solid #14b8a6;">
+                    <p style="margin:0;font—size:13px;color:#94a3b8;line—height:1.6;">
                       <strong style="color:#f8fafc;">{{ event.better_option }}</strong> earns you
-                      <strong style="color:#2dd4bf;">${{ event.diff_monthly }} more per month</strong> -
+                      <strong style="color:#2dd4bf;">${{ event.diff_monthly }} more per month</strong> —
                       that&rsquo;s <strong style="color:#2dd4bf;">${{ event.diff_annual }} per year</strong> at your current caseload.
                     </p>
                   </td>
                 </tr>
               </table>
 
-              <!-- CTA buttons -->
-              <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;">
+              <!—— CTA buttons ——>
+              <table cellpadding="0" cellspacing="0" border="0" style="margin—bottom:12px;">
                 <tr>
-                  <td style="border-radius:8px;background:#14b8a6;">
-                    <a href="{{ event.report_url }}" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:600;color:#0f172a;text-decoration:none;">
+                  <td style="border—radius:8px;background:#14b8a6;">
+                    <a href="{{ event.report_url }}" style="display:inline—block;padding:13px 24px;font—size:14px;font—weight:600;color:#0f172a;text—decoration:none;">
                       View your full report &rarr;
                     </a>
                   </td>
@@ -95,8 +95,8 @@
               </table>
               <table cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="border-radius:8px;border:1px solid rgba(148,163,184,0.2);">
-                    <a href="{{ event.calculator_url }}" style="display:inline-block;padding:12px 24px;font-size:14px;font-weight:500;color:#94a3b8;text-decoration:none;">
+                  <td style="border—radius:8px;border:1px solid rgba(148,163,184,0.2);">
+                    <a href="{{ event.calculator_url }}" style="display:inline—block;padding:12px 24px;font—size:14px;font—weight:500;color:#94a3b8;text—decoration:none;">
                       Adjust your numbers
                     </a>
                   </td>
@@ -106,41 +106,41 @@
             </td>
           </tr>
 
-          <!-- What the report includes -->
+          <!—— What the report includes ——>
           <tr>
             <td style="padding:36px 0 0;">
-              <p style="margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:#475569;">Your full report includes</p>
-              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+              <p style="margin:0 0 4px;font—size:11px;font—weight:700;text—transform:uppercase;letter—spacing:0.09em;color:#475569;">Your full report includes</p>
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin—top:16px;">
                 <tr>
-                  <td style="padding:14px 0;border-top:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#e2e8f0;">Split vs. rental side by side</p>
-                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">Monthly and annual net across every caseload from 16 to 25 pts/wk.</p>
+                  <td style="padding:14px 0;border—top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 3px;font—size:14px;font—weight:600;color:#e2e8f0;">Split vs. rental side by side</p>
+                    <p style="margin:0;font—size:13px;color:#64748b;line—height:1.55;">Monthly and annual net across every caseload from 16 to 25 pts/wk.</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:14px 0;border-top:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#e2e8f0;">Breakeven caseload</p>
-                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">Exactly how many treatments per week you need to cover your rental costs.</p>
+                  <td style="padding:14px 0;border—top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 3px;font—size:14px;font—weight:600;color:#e2e8f0;">Breakeven caseload</p>
+                    <p style="margin:0;font—size:13px;color:#64748b;line—height:1.55;">Exactly how many treatments per week you need to cover your rental costs.</p>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:14px 0;border-top:1px solid rgba(148,163,184,0.1);">
-                    <p style="margin:0 0 3px;font-size:14px;font-weight:600;color:#e2e8f0;">Cap threshold</p>
-                    <p style="margin:0;font-size:13px;color:#64748b;line-height:1.55;">The point where your clinic&rsquo;s share hits the cap - and you keep every dollar above it.</p>
+                  <td style="padding:14px 0;border—top:1px solid rgba(148,163,184,0.1);">
+                    <p style="margin:0 0 3px;font—size:14px;font—weight:600;color:#e2e8f0;">Cap threshold</p>
+                    <p style="margin:0;font—size:13px;color:#64748b;line—height:1.55;">The point where your clinic&rsquo;s share hits the cap — and you keep every dollar above it.</p>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!—— Footer ——>
           <tr>
-            <td style="padding-top:36px;border-top:1px solid rgba(148,163,184,0.08);">
-              <p style="margin:0 0 6px;font-size:12px;color:#334155;line-height:1.6;">
-                Beyond the Board Exams &nbsp;&middot;&nbsp; The Missing Manual for BC New-Grad RMTs
+            <td style="padding—top:36px;border—top:1px solid rgba(148,163,184,0.08);">
+              <p style="margin:0 0 6px;font—size:12px;color:#334155;line—height:1.6;">
+                Beyond the Board Exams &nbsp;&middot;&nbsp; The Missing Manual for BC New—Grad RMTs
               </p>
-              <p style="margin:0;font-size:12px;color:#334155;line-height:1.6;">
-                <a href="{{ unsubscribe_url }}" style="color:#475569;text-decoration:underline;">Unsubscribe</a>
+              <p style="margin:0;font—size:12px;color:#334155;line—height:1.6;">
+                <a href="{{ unsubscribe_url }}" style="color:#475569;text—decoration:underline;">Unsubscribe</a>
                 &nbsp;&middot;&nbsp; You&rsquo;re receiving this because you submitted the RMT Compensation Calculator at beyondtheboardexams.ca
               </p>
             </td>
