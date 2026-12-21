@@ -792,7 +792,7 @@ tr:hover td { background: var(--gray-50); }
 /* Mobile — sidebar becomes a slide-in drawer */
 @media (max-width: 640px) {
   .app-header { padding: 0 14px; }
-  .header-inner { gap: 8px; padding: 10px 0; height: auto; }
+  .header-inner { gap: 8px; padding: 0; height: 60px; align-items: center; }
   .header-title-block h1 { font-size: 13px; }
   .header-actions { gap: 6px; }
   .hide-mobile { display: none !important; }
