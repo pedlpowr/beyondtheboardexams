@@ -26,7 +26,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           label="Treatment Fee"
           prefix="$"
           tooltip={params.gstEnabled !== false
-            ? "The full amount you charge per session, taxes included. E.g. $136.50 = $130 base + 5% GST. The tax portion is collected from clients and remitted to the government — it's not income you keep."
+            ? "The full amount you charge per session, taxes included. E.g. $136.50 = $130 base + 5% GST. The tax portion is collected from clients and remitted to the government - it's not income you keep."
             : "The amount you charge per session. Since you're not collecting GST/HST, this is your full revenue per treatment."}
         >
           <NumericInput type="number" step="0.50" min="50" max="300"
@@ -38,12 +38,12 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
             <input type="checkbox" checked={params.gstEnabled !== false}
               onChange={toggle('gstEnabled')} className="cap-checkbox" />
             I collect GST (5%)
-            <FieldTooltip text="In BC you must register for GST and charge it once you exceed $30,000 in annual revenue. If you're under that threshold and not yet registered, uncheck this — your fee is your full revenue with no tax to remit." />
+            <FieldTooltip text="In BC you must register for GST and charge it once you exceed $30,000 in annual revenue. If you're under that threshold and not yet registered, uncheck this - your fee is your full revenue with no tax to remit." />
           </label>
           <p className="field-hint" style={{ marginTop: 6 }}>
             {params.gstEnabled !== false
-              ? 'GST registered — 5% is collected from clients and remitted to CRA.'
-              : 'Not GST registered — your full fee is your revenue, no remittance required.'}
+              ? 'GST registered - 5% is collected from clients and remitted to CRA.'
+              : 'Not GST registered - your full fee is your revenue, no remittance required.'}
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         <h3>Revenue Split</h3>
 
         <Field label="Your Cut" suffix="%"
-          tooltip="Under a revenue split, the clinic keeps a percentage of each treatment to cover overhead — table, linens, booking software, reception, laundry. You keep the rest. At 70%, you'd keep $94.50 of a $135 treatment.">
+          tooltip="Under a revenue split, the clinic keeps a percentage of each treatment to cover overhead - table, linens, booking software, reception, laundry. You keep the rest. At 70%, you'd keep $94.50 of a $135 treatment.">
           <NumericInput type="number" step="1" min="50" max="95"
             parse={(s) => parseInt(s, 10)}
             value={Math.round(params.splitRatio * 100)}
@@ -75,12 +75,12 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
             <input type="checkbox" checked={params.capEnabled !== false}
               onChange={toggle('capEnabled')} className="cap-checkbox" />
             Monthly cap on clinic fee
-            <FieldTooltip text="A ceiling on how much the clinic can collect per month. Once your billings reach the threshold, every additional dollar goes entirely to you — a volume incentive for busier months." />
+            <FieldTooltip text="A ceiling on how much the clinic can collect per month. Once your billings reach the threshold, every additional dollar goes entirely to you - a volume incentive for busier months." />
           </label>
           <p className="field-hint" style={{ marginTop: 6 }}>
             {params.capEnabled !== false
-              ? 'Limits what the clinic can collect per month — every dollar above the cap goes entirely to you.'
-              : 'No cap — clinic takes their % on every treatment regardless of volume.'}
+              ? 'Limits what the clinic can collect per month - every dollar above the cap goes entirely to you.'
+              : 'No cap - clinic takes their % on every treatment regardless of volume.'}
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
           <Field label="Cap Amount" prefix="$"
             tooltip="The maximum the clinic earns from your billings in a month. Above this threshold you keep 100% of additional revenue."
             hint={capThresholdPts && isFinite(capThresholdPts)
-              ? `Cap triggers at ~${capThresholdPts.toFixed(1)} pts/wk — above that, all extra revenue is yours.`
+              ? `Cap triggers at ~${capThresholdPts.toFixed(1)} pts/wk - above that, all extra revenue is yours.`
               : 'Set the maximum monthly clinic fee.'}>
             <NumericInput type="number" step="100" min="0" max="10000"
               value={params.capAmount} onChange={set('capAmount')} />
@@ -100,7 +100,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
         <h3>Room Rental</h3>
 
         <Field label="Monthly Rent" prefix="$"
-          tooltip="Under room rental you pay the clinic a flat monthly fee for use of the room — whether or not you're busy. You keep 100% of your fees, but rent is due even on slow months.">
+          tooltip="Under room rental you pay the clinic a flat monthly fee for use of the room - whether or not you're busy. You keep 100% of your fees, but rent is due even on slow months.">
           <NumericInput type="number" step="100" min="0" max="10000"
             value={params.roomRent} onChange={set('roomRent')} />
         </Field>
@@ -115,7 +115,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       <section>
         <h3>Caseload</h3>
         <div className="field">
-          <label>Patients / Week <FieldTooltip text="The number of treatment sessions you do each week. Full-time RMTs typically see 20–25 patients/week; part-time is 10–15. Use the slider to set your target — your row is highlighted in every chart and table." /></label>
+          <label>Patients / Week <FieldTooltip text="The number of treatment sessions you do each week. Full-time RMTs typically see 20–25 patients/week; part-time is 10–15. Use the slider to set your target - your row is highlighted in every chart and table." /></label>
           <input type="range" min="1" max="35" step="1"
             value={params.patientsPerWeek}
             onChange={(e) => set('patientsPerWeek')(parseInt(e.target.value, 10))} className="slider" />
@@ -124,7 +124,7 @@ export default function InputPanel({ params, onChange, careerPhase, onPhaseChang
       </section>
 
       <section>
-        <h3>Career Phase <FieldTooltip text="Colour-codes your caseload as sustainable, approaching the upper limit, or above the recommended range. Research links high caseloads early in a career to greater injury risk — this helps you assess your own load." /></h3>
+        <h3>Career Phase <FieldTooltip text="Colour-codes your caseload as sustainable, approaching the upper limit, or above the recommended range. Research links high caseloads early in a career to greater injury risk - this helps you assess your own load." /></h3>
         <div className="phase-selector">
           {[['early','0–5 yrs'],['mid','5–15 yrs'],['late','15+ yrs']].map(([key, label]) => (
             <button

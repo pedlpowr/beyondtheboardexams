@@ -13,7 +13,7 @@ export default function BreakevenFinder({ params }) {
     : `${breakeven.toFixed(1)} pts/wk`
 
   const breakevenSub = breakeven === null
-    ? 'Rent + overhead ≥ cap — split always wins at any volume'
+    ? 'Rent + overhead ≥ cap - split always wins at any volume'
     : breakeven > 35
     ? 'At current rent + overhead, split is always better within normal range'
     : type === 'nocap'
@@ -79,7 +79,7 @@ export default function BreakevenFinder({ params }) {
         {currentIsSplitBetter
           ? `At ${params.patientsPerWeek} pts/wk, the split nets more than room rental (${fmt(result.therapistNetCapped)} vs ${fmt(result.therapistNetRent)}).`
           : `At ${params.patientsPerWeek} pts/wk, room rental nets more than the split (${fmt(result.therapistNetRent)} vs ${fmt(result.therapistNetCapped)}).`}
-        {!capEnabled && ' Note: cap is disabled — the split percentage applies on all revenue.'}
+        {!capEnabled && ' Note: cap is disabled - the split percentage applies on all revenue.'}
       </div>
     </div>
   )

@@ -5,9 +5,9 @@ import {
 import { buildChartData, calcBreakevenCaseload, fmt } from '../utils/calculations'
 
 const COLORS = {
-  split:   '#3b82f6',   // blue  — accessible, not green
-  rent:    '#f97316',   // orange — accessible, not red/pink
-  current: '#a855f7',   // purple — distinct from both
+  split:   '#3b82f6',   // blue  - accessible, not green
+  rent:    '#f97316',   // orange - accessible, not red/pink
+  current: '#a855f7',   // purple - distinct from both
 }
 
 function CurrentDot({ cx, cy, payload, currentPts }) {
@@ -103,7 +103,7 @@ export default function BreakevenChart({ params }) {
     : null
 
   const capNote = capX
-    ? ` The blue line steepens at ~${capX} pts/wk — that's where the clinic's fee hits its cap and your share grows faster.`
+    ? ` The blue line steepens at ~${capX} pts/wk - that's where the clinic's fee hits its cap and your share grows faster.`
     : ''
 
   const beNote = breakeven === null
@@ -117,7 +117,7 @@ export default function BreakevenChart({ params }) {
       <h2>Your Monthly Take-Home</h2>
       <p className={`breakeven-note ${beNote.type === 'warning' ? 'warning' : ''}`}>{beNote.text}</p>
 
-      {/* Custom legend — lines + zones, no overlap */}
+      {/* Custom legend - lines + zones, no overlap */}
       <div className="chart-custom-legend">
         <div className="chart-legend-lines">
           <span className="legend-item">

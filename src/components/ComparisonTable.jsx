@@ -36,7 +36,7 @@ export default function ComparisonTable({ params, annual }) {
                   <td className="col-orange font-bold">{fmt(rentNet, 0)}</td>
                   <td className={tied ? '' : diff > 0 ? 'col-teal' : 'col-orange'}>
                     {tied
-                      ? '— tied'
+                      ? '- tied'
                       : diff > 0
                         ? `Split +${fmt(diff, 0)}`
                         : `Rental +${fmt(-diff, 0)}`}
@@ -54,7 +54,7 @@ export default function ComparisonTable({ params, annual }) {
         Rental take-home is after ${params.roomRent.toLocaleString()}/mo rent and $
         {params.selfPaidOverhead}/mo supplies &amp; software.
         {params.patientsPerWeek < 16 || params.patientsPerWeek > 25
-          ? ` Your slider target (${params.patientsPerWeek} pts/wk) is outside the table range — adjust the range in the Table tab.`
+          ? ` Your slider target (${params.patientsPerWeek} pts/wk) is outside the table range - adjust the range in the Table tab.`
           : ''}
       </p>
     </div>

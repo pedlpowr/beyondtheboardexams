@@ -42,7 +42,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
       setStatus('success')
     } catch (err) {
       setStatus('error')
-      setError('Something went wrong — please try again.')
+      setError('Something went wrong - please try again.')
     }
   }
 
@@ -90,7 +90,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
 
         <h2 className="ec-title">Want this emailed to you?</h2>
         <p className="ec-sub">
-          Get a personalized summary of your results sent straight to your inbox — free, no spam.
+          Get a personalized summary of your results sent straight to your inbox - free, no spam.
         </p>
 
         <form onSubmit={handleSubmit} className="ec-form">
@@ -133,7 +133,7 @@ export default function EmailCapture({ params, careerPhase, onDismiss }) {
         {error && <p className="ec-error">{error}</p>}
 
         <button className="ec-skip" onClick={onDismiss}>
-          No thanks — go straight to calculator
+          No thanks - go straight to calculator
         </button>
       </div>
     </div>

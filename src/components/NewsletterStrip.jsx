@@ -23,7 +23,7 @@ export default function NewsletterStrip({ source = 'newsletter' }) {
   if (status === 'success') {
     return (
       <div className="nl-strip">
-        <p className="nl-success">You're in — watch for practical guides in your inbox.</p>
+        <p className="nl-success">You're in - watch for practical guides in your inbox.</p>
       </div>
     )
   }
@@ -33,7 +33,7 @@ export default function NewsletterStrip({ source = 'newsletter' }) {
       <div className="nl-strip-inner">
         <div className="nl-strip-copy">
           <p className="nl-strip-heading">Get practical guides in your inbox.</p>
-          <p className="nl-strip-sub">New content for BC RMTs — no noise, unsubscribe any time.</p>
+          <p className="nl-strip-sub">New content for BC RMTs - no noise, unsubscribe any time.</p>
         </div>
         <form onSubmit={handleSubmit} className="nl-form">
           <input
@@ -59,7 +59,7 @@ export default function NewsletterStrip({ source = 'newsletter' }) {
             {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
           </button>
         </form>
-        {status === 'error' && <p className="nl-error">Something went wrong — please try again.</p>}
+        {status === 'error' && <p className="nl-error">Something went wrong - please try again.</p>}
       </div>
     </div>
   )
