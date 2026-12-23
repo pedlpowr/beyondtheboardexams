@@ -1003,7 +1003,7 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .report-callout-closing {
   background: #f0fdfa; border: 1px solid #99f6e4;
   border-left: 4px solid #14b8a6; border-radius: 0 10px 10px 0;
-  padding: 20px 24px; margin-top: 8px; margin-bottom: 48px;
+  padding: 20px 24px; margin-top: 8px; margin-bottom: 24px;
 }
 .rcc-heading {
   font-size: 11px; font-weight: 700; text-transform: uppercase;
@@ -1314,10 +1314,10 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .biz-rule-card p { font-size: 13px; color: #475569; line-height: 1.6; }
 
 .biz-coming-soon {
-  margin: 32px 0 40px;
+  margin: 24px 0 40px;
   border: 1px solid rgba(20,184,166,0.3);
   border-radius: 12px;
-  padding: 24px 28px;
+  padding: 20px 24px;
   background: rgba(20,184,166,0.04);
 }
 .biz-coming-soon-badge {
