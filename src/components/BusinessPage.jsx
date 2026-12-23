@@ -229,6 +229,16 @@ export default function BusinessPage() {
         </p>
       </div>
 
+      {/* Coming soon: Tax & GST tool */}
+      <div className="biz-coming-soon">
+        <span className="biz-coming-soon-badge">Coming Soon</span>
+        <h3 className="biz-coming-soon-heading">Tax Prep &amp; GST Submission Tool</h3>
+        <p className="biz-coming-soon-desc">
+          A purpose-built tool for BC RMTs — track deductible expenses, calculate your quarterly GST position,
+          and generate a clean summary ready for your accountant or CRA filing. No spreadsheet archaeology required.
+        </p>
+      </div>
+
       <NewsletterStrip source="business-guide" />
 
       <footer className="report-footer">

@@ -1313,6 +1313,30 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .biz-rule-blue  .biz-rule-heading { color: #1e40af; }
 .biz-rule-card p { font-size: 13px; color: #475569; line-height: 1.6; }
 
+.biz-coming-soon {
+  margin: 32px 0 8px;
+  border: 1px solid rgba(20,184,166,0.3);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: rgba(20,184,166,0.04);
+}
+.biz-coming-soon-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #0d9488;
+  background: rgba(20,184,166,0.12);
+  border: 1px solid rgba(20,184,166,0.25);
+  border-radius: 20px; padding: 3px 10px;
+  margin-bottom: 12px;
+}
+.biz-coming-soon-heading {
+  font-size: 17px; font-weight: 700; color: #1e293b;
+  margin: 0 0 8px;
+}
+.biz-coming-soon-desc {
+  font-size: 14px; color: #475569; line-height: 1.65; margin: 0;
+}
+
 @media (max-width: 640px) {
   .biz-two-col, .biz-rule-grid, .guide-arc { grid-template-columns: 1fr; }
   .guide-controls { gap: 14px; }
@@ -1396,6 +1420,9 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .page-shell-body .biz-rule-green .biz-rule-heading { color: var(--accent); }
 .page-shell-body .biz-rule-blue  .biz-rule-heading { color: var(--blue-600); }
 .page-shell-body .biz-rule-card p { color: var(--text-muted); }
+.page-shell-body .biz-coming-soon { background: rgba(20,184,166,0.06); border-color: rgba(20,184,166,0.25); }
+.page-shell-body .biz-coming-soon-heading { color: var(--text); }
+.page-shell-body .biz-coming-soon-desc { color: var(--text-muted); }
 .page-shell-body .report-table td {
   background: var(--surface) !important; color: var(--text); border-color: var(--border);
   white-space: normal; vertical-align: top;
