@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react'
 
 const PAGES = [
   { view: 'home',       label: 'Home',               href: '/' },
-  { view: 'calculator', label: 'Calculator',          href: '/?view=calculator' },
-  { view: 'guide',      label: 'Career Guide',        href: '/?view=guide' },
-  { view: 'business',   label: 'Business Structure',  href: '/?view=business' },
+  { view: 'calculator', label: 'Calculator',          href: '/calculator' },
+  { view: 'guide',      label: 'Career Guide',        href: '/guide' },
+  { view: 'business',   label: 'Business Structure',  href: '/business' },
 ]
 
 export default function SiteNav({ current = 'home', dark = false }) {

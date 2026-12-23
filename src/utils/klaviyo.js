@@ -19,7 +19,6 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
   const worseOption     = splitWins ? 'Room Rental' : 'Capped Split'
 
   const reportParams = {
-    view:     'report',
     fee:      params.treatmentFeeGross,
     split:    Math.round(params.splitRatio * 100),
     capamt:   params.capAmount,
@@ -31,9 +30,9 @@ export async function subscribeToKlaviyo(email, params, careerPhase, firstName =
   }
   if (firstName) reportParams.name = firstName
 
-  const reportUrl = 'https://beyondtheboardexams.ca/?' + new URLSearchParams(reportParams).toString()
+  const reportUrl = 'https://beyondtheboardexams.ca/report?' + new URLSearchParams(reportParams).toString()
 
-  const calculatorUrl = 'https://beyondtheboardexams.ca/?' + new URLSearchParams({
+  const calculatorUrl = 'https://beyondtheboardexams.ca/calculator?' + new URLSearchParams({
     fee:      params.treatmentFeeGross,
     ppw:      params.patientsPerWeek,
     split:    Math.round(params.splitRatio * 100),

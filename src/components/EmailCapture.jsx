@@ -4,7 +4,6 @@ import { calcMonthly, fmt } from '../utils/calculations'
 
 function buildReportUrl(params, firstName) {
   const p = {
-    view:     'report',
     fee:      params.treatmentFeeGross,
     split:    Math.round(params.splitRatio * 100),
     capamt:   params.capAmount,
@@ -15,7 +14,7 @@ function buildReportUrl(params, firstName) {
     ppw:      params.patientsPerWeek,
   }
   if (firstName) p.name = firstName
-  return '/?' + new URLSearchParams(p).toString()
+  return '/report?' + new URLSearchParams(p).toString()
 }
 
 export default function EmailCapture({ params, careerPhase, onDismiss }) {

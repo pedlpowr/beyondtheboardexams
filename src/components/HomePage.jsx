@@ -10,7 +10,7 @@ const PILLARS = [
     heading: 'Business & Practice Systems',
     desc: 'Decode the financial and admin hurdles of BC RMT life — from percentage splits and GST to clinic contracts and direct billing.',
     cta: 'Business Structure',
-    ctaHref: '/?view=business',
+    ctaHref: '/business',
     note: 'Tax Prep & GST Tool — coming soon',
   },
   {
@@ -19,7 +19,7 @@ const PILLARS = [
     heading: 'Career Longevity',
     desc: 'Navigate the milestones that shape a 20-year practice — caseload pacing, when to specialize, pricing decisions, and the path to independent practice.',
     cta: 'Career Guide',
-    ctaHref: '/?view=guide',
+    ctaHref: '/guide',
   },
   {
     cls: 'pillar-purple',
@@ -151,14 +151,14 @@ export default function HomePage() {
               Practical guides, clinic contract tools, and career frameworks — from your first split agreement to a sustainable 20-year practice.
             </p>
             <div className="home-hero-ctas">
-              <a href="/?view=calculator" className="home-cta-primary">
+              <a href="/calculator" className="home-cta-primary">
                 <span>Open Calculator</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
-              <a href="/?view=guide"    className="home-cta-secondary">Career Guide</a>
-              <a href="/?view=business" className="home-cta-secondary">Business Guide</a>
+              <a href="/guide"    className="home-cta-secondary">Career Guide</a>
+              <a href="/business" className="home-cta-secondary">Business Guide</a>
             </div>
           </div>
         </section>
@@ -208,7 +208,7 @@ export default function HomePage() {
                   The compensation calculator shows split vs. room rental side by side, your breakeven caseload, how a monthly cap changes your take-home at every volume, and an interactive chart — all tuned to your actual fee and contract.
                 </p>
               </div>
-              <a href="/?view=calculator" className="home-cta-primary home-cta-nowrap">
+              <a href="/calculator" className="home-cta-primary home-cta-nowrap">
                 <span>Open Full Calculator</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -238,9 +238,9 @@ export default function HomePage() {
             </a>
             <nav className="home-footer-links">
               <a href="/">Home</a>
-              <a href="/?view=calculator">Calculator</a>
-              <a href="/?view=guide">Career Guide</a>
-              <a href="/?view=business">Business Structure</a>
+              <a href="/calculator">Calculator</a>
+              <a href="/guide">Career Guide</a>
+              <a href="/business">Business Structure</a>
             </nav>
           </div>
           <p className="home-footer-copy">
