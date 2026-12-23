@@ -11,6 +11,7 @@ const PILLARS = [
     desc: 'Decode the financial and admin hurdles of BC RMT life — from percentage splits and GST to clinic contracts and direct billing.',
     cta: 'Business Structure',
     ctaHref: '/?view=business',
+    note: 'Tax Prep & GST Tool — coming soon',
   },
   {
     cls: 'pillar-sky',
@@ -181,6 +182,7 @@ export default function HomePage() {
                   ) : (
                     <span className="pillar-coming">{p.ctaLabel}</span>
                   )}
+                  {p.note && <p className="pillar-note">{p.note}</p>}
                 </article>
               ))}
             </div>

@@ -1314,7 +1314,7 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .biz-rule-card p { font-size: 13px; color: #475569; line-height: 1.6; }
 
 .biz-coming-soon {
-  margin: 32px 0 8px;
+  margin: 32px 0 40px;
   border: 1px solid rgba(20,184,166,0.3);
   border-radius: 12px;
   padding: 24px 28px;
@@ -1627,6 +1627,10 @@ body.report-mode { background: #f8fafc; color: #1a2332; }
 .pillar-cta:hover { gap: 8px; }
 .pillar-coming {
   font-size: 12px; color: #64748b; font-style: italic;
+}
+.pillar-note {
+  margin: 10px 0 0; font-size: 11px; color: #64748b;
+  border-top: 1px solid rgba(148,163,184,0.1); padding-top: 10px;
 }
 
 /* ── Calc preview ── */
