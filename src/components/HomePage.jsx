@@ -7,27 +7,27 @@ const PILLARS = [
   {
     cls: 'pillar-teal',
     num: '01',
-    heading: 'Clinical Confidence',
-    desc: 'Move from student routines to sharp, evidence-informed treatment plans that actually get results — in 45 or 60 minutes.',
-    cta: null,
-    ctaLabel: 'Coming soon',
-    ctaHref: null,
-  },
-  {
-    cls: 'pillar-sky',
-    num: '02',
     heading: 'Business & Practice Systems',
     desc: 'Decode the financial and admin hurdles of BC RMT life — from percentage splits and GST to clinic contracts and direct billing.',
     cta: 'Business Structure',
     ctaHref: '/?view=business',
   },
   {
-    cls: 'pillar-purple',
-    num: '03',
+    cls: 'pillar-sky',
+    num: '02',
     heading: 'Career Longevity',
     desc: 'Protect your body and your practice so you can build a thriving, burnout-free career on your own terms.',
     cta: 'Career Guide',
     ctaHref: '/?view=guide',
+  },
+  {
+    cls: 'pillar-purple',
+    num: '03',
+    heading: 'Body & Tool Protection',
+    desc: 'For therapists who want year 20 to feel like year 2. Honest comparisons of hand-saving tools — biomechanics, durability, and what actually works between patients.',
+    cta: null,
+    ctaLabel: 'Coming soon',
+    ctaHref: null,
   },
 ]
 
