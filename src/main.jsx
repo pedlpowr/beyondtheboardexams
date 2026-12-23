@@ -1,7 +1,22 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
+import { GA_MEASUREMENT_ID } from './analytics'
+
+function GAPageTracker() {
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: pathname + search,
+        send_to: GA_MEASUREMENT_ID,
+      })
+    }
+  }, [pathname, search])
+  return null
+}
 import App from './App.jsx'
 import HomePage from './components/HomePage.jsx'
 import ReportPage from './components/ReportPage.jsx'
@@ -63,14 +78,17 @@ function LegacyRedirect() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/"            element={<LegacyRedirect />} />
-        <Route path="/calculator"  element={<App />} />
-        <Route path="/guide"       element={<GuideRoute />} />
-        <Route path="/business"    element={<BusinessPage />} />
-        <Route path="/report"      element={<ReportRoute />} />
-      </Routes>
-    </BrowserRouter>
+    <HelmetProvider>
+      <BrowserRouter>
+        <GAPageTracker />
+        <Routes>
+          <Route path="/"           element={<LegacyRedirect />} />
+          <Route path="/calculator" element={<App />} />
+          <Route path="/guide"      element={<GuideRoute />} />
+          <Route path="/business"   element={<BusinessPage />} />
+          <Route path="/report"     element={<ReportRoute />} />
+        </Routes>
+      </BrowserRouter>
+    </HelmetProvider>
   </StrictMode>,
 )

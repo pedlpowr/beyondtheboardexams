@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PageShell from './PageShell'
 import NewsletterStrip from './NewsletterStrip'
+import PageMeta from './PageMeta'
 
 const THRESHOLDS = {
   early: { safe: 14, caution: 18 },
@@ -101,6 +102,11 @@ export default function GuidePage({ initialPhase = 'early', initialPpw = 20 }) {
   return (
     <PageShell current="guide">
     <div className="report-page">
+      <PageMeta
+        title="BC RMT Career Guide"
+        description="Caseload targets, income benchmarks, and career milestones for new-grad registered massage therapists in British Columbia."
+        path="/guide"
+      />
       <header className="report-header">
         <div className="report-eyebrow">Career Resource</div>
         <h1 className="report-title">Career Sustainability Guide</h1>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import PageMeta from './components/PageMeta'
 import InputPanel from './components/InputPanel'
 import SiteNav from './components/SiteNav'
 import LogoMark from './components/LogoMark'
@@ -73,6 +74,11 @@ export default function App() {
 
   return (
     <div className="app">
+      <PageMeta
+        title="RMT Compensation Calculator"
+        description="Compare capped split vs. room rental income as a BC RMT. See your monthly and annual take-home pay at any caseload."
+        path="/calculator"
+      />
       {showWizard && (
         <Wizard
           onComplete={handleWizardComplete}

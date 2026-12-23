@@ -1,5 +1,6 @@
 import PageShell from './PageShell'
 import LogoMark from './LogoMark'
+import PageMeta from './PageMeta'
 
 const fmt = (n, d = 2) =>
   '$' + n.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -92,6 +93,11 @@ export default function ReportPage({ params = {}, name = '', rentalTiers: propTi
   return (
     <PageShell current={null} subtitle="RMT Compensation Calculator">
     <div className="report-page">
+      <PageMeta
+        title="Your RMT Compensation Report"
+        description="Your personalised RMT income comparison — capped split vs. room rental — based on your treatment fee and caseload."
+        path="/report"
+      />
       <div className="report-actions no-print">
         <button className="report-print-btn" onClick={() => window.print()}>Print / Save PDF</button>
       </div>

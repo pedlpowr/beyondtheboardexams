@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SiteNav from './SiteNav'
 import LogoMark from './LogoMark'
 import NewsletterStrip from './NewsletterStrip'
+import PageMeta from './PageMeta'
 
 const PILLARS = [
   {
@@ -118,6 +119,11 @@ function CalcPreview() {
 export default function HomePage() {
   return (
     <div className="app home-page">
+      <PageMeta
+        title="The Missing Manual for BC New-Grad RMTs"
+        description="Practical guides, tools, and career frameworks for BC registered massage therapists — from your first clinic contract to a sustainable 20-year practice."
+        path="/"
+      />
       <header className="app-header">
         <div className="header-inner">
           <a href="/" className="header-brand">

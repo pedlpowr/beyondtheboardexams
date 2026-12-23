@@ -1,10 +1,16 @@
 import PageShell from './PageShell'
 import NewsletterStrip from './NewsletterStrip'
+import PageMeta from './PageMeta'
 
 export default function BusinessPage() {
   return (
     <PageShell current="business">
     <div className="report-page">
+      <PageMeta
+        title="Sole Prop vs. Health Profession Corporation for BC RMTs"
+        description="A plain-language guide to business structure for BC RMTs — when a Health Profession Corporation makes sense and when sole proprietorship is the better choice."
+        path="/business"
+      />
 
       <header className="report-header">
         <div className="report-eyebrow">BC Practice Reference</div>
