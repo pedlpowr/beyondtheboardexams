@@ -105,7 +105,7 @@ export default function GuidePage({ initialPhase = 'early', initialPpw = 20 }) {
       <PageMeta
         title="BC RMT Career Guide"
         description="Caseload targets, income benchmarks, and career milestones for new-grad registered massage therapists in British Columbia."
-        path="/guide"
+        path="/career"
       />
       <header className="report-header">
         <div className="report-eyebrow">Career Resource</div>

@@ -19,7 +19,7 @@ const PILLARS = [
     heading: 'Career Longevity',
     desc: 'Navigate the milestones that shape a 20-year practice — caseload pacing, when to specialize, pricing decisions, and the path to independent practice.',
     cta: 'Career',
-    ctaHref: '/guide',
+    ctaHref: '/career',
   },
   {
     cls: 'pillar-purple',
@@ -162,7 +162,7 @@ export default function HomePage() {
                   <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </a>
-              <a href="/guide"    className="home-cta-secondary">Career</a>
+              <a href="/career"    className="home-cta-secondary">Career</a>
               <a href="/business" className="home-cta-secondary">Business Guide</a>
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function HomePage() {
             <nav className="home-footer-links">
               <a href="/">Home</a>
               <a href="/calculator">Calculator</a>
-              <a href="/guide">Career</a>
+              <a href="/career">Career</a>
               <a href="/business">Business Structure</a>
             </nav>
           </div>

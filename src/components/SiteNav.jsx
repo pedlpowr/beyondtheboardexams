@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 const PAGES = [
   { view: 'home',       label: 'Home',               href: '/' },
   { view: 'calculator', label: 'Calculator',          href: '/calculator' },
-  { view: 'guide',      label: 'Career',              href: '/guide' },
+  { view: 'guide',      label: 'Career',              href: '/career' },
   { view: 'business',   label: 'Business Structure',  href: '/business' },
 ]
 

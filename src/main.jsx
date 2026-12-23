@@ -64,7 +64,7 @@ function LegacyRedirect() {
   }
   if (view === 'guide') {
     sp.delete('view')
-    return <Navigate to={`/guide${sp.toString() ? '?' + sp : ''}`} replace />
+    return <Navigate to={`/career${sp.toString() ? '?' + sp : ''}`} replace />
   }
   if (view === 'business') {
     return <Navigate to="/business" replace />
@@ -95,7 +95,7 @@ createRoot(document.getElementById('root')).render(
         <Routes>
           <Route path="/"           element={<LegacyRedirect />} />
           <Route path="/calculator" element={<App />} />
-          <Route path="/guide"      element={<GuideRoute />} />
+          <Route path="/career"      element={<GuideRoute />} />
           <Route path="/business"   element={<BusinessPage />} />
           <Route path="/report"     element={<ReportRoute />} />
           <Route path="*"           element={<NotFound />} />
