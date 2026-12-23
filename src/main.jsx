@@ -76,6 +76,17 @@ function LegacyRedirect() {
   return <HomePage />
 }
 
+function NotFound() {
+  return (
+    <div style={{ minHeight: '100vh', background: '#0f172a', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, fontFamily: 'inherit', textAlign: 'center', padding: '0 24px' }}>
+      <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#14b8a6' }}>404</span>
+      <h1 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.03em' }}>Page not found</h1>
+      <p style={{ margin: 0, fontSize: 15, color: '#94a3b8', maxWidth: 360 }}>The page you're looking for doesn't exist. Head back to the home page.</p>
+      <a href="/" style={{ marginTop: 8, padding: '12px 24px', background: '#14b8a6', color: '#0f172a', borderRadius: 8, fontWeight: 600, fontSize: 14, textDecoration: 'none' }}>Go home</a>
+    </div>
+  )
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>
@@ -87,6 +98,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/guide"      element={<GuideRoute />} />
           <Route path="/business"   element={<BusinessPage />} />
           <Route path="/report"     element={<ReportRoute />} />
+          <Route path="*"           element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>
